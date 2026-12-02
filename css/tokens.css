@@ -1,0 +1,43 @@
+/*
+ * Controls: All design tokens — colours, fonts, spacing, and easing curves.
+ * Safe to edit: Change any CSS variable here to restyle the entire site.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* Core palette */
+  --bg: #07090f;
+  --fg: #eceef4;
+  --mut: #7e879b;
+  --line: #1a1f2b;
+  --acc: #66f2c9;
+  --v: #8f7bff;
+  --warm: #ffc277;
+
+  /* Derived translucent surface & glow tokens */
+  --glow-violet: rgba(143, 123, 255, 0.09);
+  --glow-mint: rgba(102, 242, 201, 0.065);
+  --spotlight-violet: rgba(143, 123, 255, 0.13);
+  --acc-soft: rgba(102, 242, 201, 0.08);
+  --acc-border: rgba(102, 242, 201, 0.45);
+  --acc-underline: rgba(102, 242, 201, 0.35);
+  --acc-select: rgba(102, 242, 201, 0.22);
+  --fg-stroke: rgba(236, 238, 244, 0.28);
+  --surface-glass: rgba(7, 9, 15, 0.72);
+  --surface-tooltip: rgba(10, 13, 21, 0.94);
+  --surface-chip: rgba(255, 255, 255, 0.02);
+  --surface-btn: rgba(255, 255, 255, 0.025);
+  --tooltip-border: rgba(143, 123, 255, 0.32);
+  --tooltip-shadow: rgba(0, 0, 0, 0.55);
+
+  /* Typography */
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Spacing & motion */
+  --pad-x: clamp(1.25rem, 4.5vw, 4.5rem);
+  --section-py: clamp(4.5rem, 11vh, 8.5rem);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --portrait-h: 44vh;
+}

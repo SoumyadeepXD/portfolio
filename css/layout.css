@@ -1,0 +1,314 @@
+/*
+ * Controls: Page layout for navigation, hero, marquees, about, contact, footer, and mobile breakpoints.
+ * Safe to edit: Adjust spacing, grid columns, or responsive breakpoints.
+ */
+
+.topbar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem var(--pad-x);
+  font-size: 0.95rem;
+  color: var(--mut);
+}
+
+.topbar-mark {
+  color: var(--fg);
+  text-decoration: none;
+  font-variation-settings: 'wght' 450, 'wdth' 95;
+  letter-spacing: -0.02em;
+}
+
+.topbar-nav {
+  display: flex;
+  gap: clamp(1rem, 3vw, 2rem);
+}
+
+.topbar-nav a {
+  color: var(--mut);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.topbar-nav a:hover {
+  color: var(--fg);
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-bottom: clamp(2.5rem, 6vh, 4.5rem);
+  overflow: hidden;
+}
+
+#portrait-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1rem var(--pad-x) 0;
+  gap: clamp(1.5rem, 3.5vh, 2.5rem);
+}
+
+.hero-top {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  margin-bottom: auto;
+  padding-top: 0.5rem;
+}
+
+.portrait-slot {
+  width: calc(clamp(210px, var(--portrait-h), 400px) * 0.8);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.65rem;
+}
+
+.portrait-frame {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  height: clamp(210px, var(--portrait-h), 400px);
+  pointer-events: none;
+}
+
+.hero-copy {
+  max-width: 68rem;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2.2vh, 1.65rem);
+}
+
+.hero-name {
+  font-size: clamp(3.4rem, 11.5vw, 9.8rem);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  font-variation-settings: 'wght' 300, 'wdth' 85;
+  color: var(--fg);
+  user-select: none;
+}
+
+.hero-name-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1.25rem;
+}
+
+.hero-intro {
+  font-size: clamp(1.05rem, 1.55vw, 1.32rem);
+  line-height: 1.45;
+  color: var(--fg);
+  max-width: 44ch;
+  font-variation-settings: 'wght' 320, 'wdth' 95;
+}
+
+.hero-role {
+  font-size: clamp(1rem, 1.35vw, 1.18rem);
+  color: var(--acc);
+  font-variation-settings: 'wght' 400, 'wdth' 95;
+  min-width: 24ch;
+  text-align: right;
+}
+
+/* Marquees */
+.marquee-wrap {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  padding: clamp(1rem, 2.2vw, 1.5rem) 0;
+  user-select: none;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  padding-right: clamp(1.5rem, 3.5vw, 3rem);
+  font-size: clamp(1.35rem, 2.6vw, 2.3rem);
+  letter-spacing: -0.03em;
+  font-variation-settings: 'wght' 300, 'wdth' 90;
+  color: var(--fg);
+  white-space: nowrap;
+}
+
+.marquee-sep {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--acc);
+  opacity: 0.65;
+  flex-shrink: 0;
+}
+
+.marquee-outlined .marquee-group {
+  font-size: clamp(2.2rem, 5.4vw, 4.75rem);
+  font-variation-settings: 'wght' 500, 'wdth' 95;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--fg-stroke);
+}
+
+.marquee-outlined .marquee-sep {
+  background: var(--v);
+}
+
+/* Shared sections */
+.section {
+  position: relative;
+  padding: var(--section-py) var(--pad-x);
+  overflow: hidden;
+}
+
+.spotlight-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--spot-op, 0);
+  transition: opacity 0.4s ease;
+  background: radial-gradient(
+    520px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    var(--spotlight-violet),
+    transparent 70%
+  );
+  z-index: 0;
+}
+
+.section > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* About */
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.about-paragraph {
+  font-size: clamp(1.55rem, 3.1vw, 2.75rem);
+  line-height: 1.24;
+  letter-spacing: -0.03em;
+  font-variation-settings: 'wght' 300, 'wdth' 92;
+  color: var(--mut);
+}
+
+.facts-list {
+  border-top: 1px solid var(--line);
+}
+
+.fact-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1.25rem;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 1rem;
+}
+
+.fact-key {
+  color: var(--mut);
+  font-variation-settings: 'wght' 350, 'wdth' 95;
+  flex-shrink: 0;
+}
+
+.fact-val {
+  color: var(--fg);
+  text-align: right;
+  font-variation-settings: 'wght' 420, 'wdth' 95;
+}
+
+/* Contact & Footer */
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.25rem;
+  margin-bottom: clamp(2.5rem, 5vh, 4rem);
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1.75rem;
+}
+
+.footer {
+  padding: 1.5rem var(--pad-x) 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.88rem;
+  color: var(--mut);
+}
+
+/* Responsive down to 360px */
+@media (max-width: 860px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-role {
+    text-align: left;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-top {
+    justify-content: flex-start;
+  }
+  .portrait-slot {
+    width: 156px;
+    align-items: flex-start;
+  }
+  .portrait-frame {
+    height: 195px;
+  }
+  .fact-row {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .fact-val {
+    text-align: left;
+  }
+}

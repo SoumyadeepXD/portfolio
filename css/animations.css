@@ -1,0 +1,97 @@
+/*
+ * Controls: Keyframes, masked heading reveals, hero letter reveals, and reduced-motion overrides.
+ * Safe to edit: Adjust transition durations or reduced-motion fallbacks.
+ */
+
+@keyframes grainShift {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-2%, 2%); }
+  40% { transform: translate(2%, -1%); }
+  60% { transform: translate(-1%, -2%); }
+  80% { transform: translate(1%, 2%); }
+}
+
+@keyframes caretBlink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.hero-char {
+  display: inline-block;
+  transform: translateY(115%);
+  opacity: 0;
+  transition: transform 0.85s var(--ease-out-expo), opacity 0.6s ease;
+  will-change: transform, font-variation-settings;
+}
+
+.hero-char.is-in {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.reveal-mask {
+  overflow: hidden;
+  margin-bottom: clamp(2rem, 4.5vh, 3.5rem);
+}
+
+.reveal-heading {
+  font-size: clamp(1.1rem, 1.5vw, 1.25rem);
+  color: var(--mut);
+  font-variation-settings: 'wght' 380, 'wdth' 95;
+  letter-spacing: -0.015em;
+  transform: translateY(105%);
+  transition: transform 0.8s var(--ease-out-expo);
+}
+
+.reveal-heading.is-visible {
+  transform: translateY(0);
+}
+
+.contact-heading {
+  font-size: clamp(2.8rem, 8.5vw, 7.2rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  font-variation-settings: 'wght' 300, 'wdth' 88;
+  margin-bottom: clamp(2rem, 5vh, 3.5rem);
+  transform: translateY(105%);
+  transition: transform 0.85s var(--ease-out-expo);
+}
+
+.contact-heading.is-visible {
+  transform: translateY(0);
+}
+
+.about-word {
+  display: inline-block;
+  color: var(--mut);
+  transition: color 0.12s linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .preloader {
+    display: none !important;
+  }
+  .grain {
+    animation: none;
+    display: none;
+  }
+  .hero-char,
+  .reveal-heading,
+  .contact-heading {
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+  .project-panel,
+  .project-title,
+  .project-trigger {
+    transition: none !important;
+  }
+  .about-word {
+    color: var(--fg) !important;
+    transition: none !important;
+  }
+}

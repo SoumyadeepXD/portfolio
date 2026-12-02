@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050507">
+<meta name="description" content="Soumyadeep Dolui — 3rd-year B.Tech CSE (AI/ML) student at IEM Kolkata building AI systems and Java/Python backends.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Soumyadeep Dolui — AI/ML &amp; Backend Engineer">
+<meta property="og:description" content="Training models in PyTorch and building the Java and Python services that carry them.">
+<meta name="twitter:card" content="summary">
+<title>Soumyadeep Dolui</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script src="data/photo-data.js"></script>
+<style>
+:root{
+  --bg:#050507;
+  --fg:#f5f5f7;
+  --mut:#86868b;
+  --hair:rgba(255,255,255,.09);
+  --glass:rgba(22,23,29,.58);
+  --glass-border:rgba(255,255,255,.11);
+  --mint:#6df0c8;
+  --vio:#9286ff;
+  --amb:#ffc98a;
+  --pk:#ff8ab8;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);overscroll-behavior:none}
+body{
+  background:var(--bg);
+  color:var(--fg);
+  font:400 16px/1.55 'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  letter-spacing:-.011em;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
+:focus-visible{outline:1.5px solid var(--mint);outline-offset:4px;border-radius:8px}
+
+/* Scroll height driving smooth Z travel */
+#scroll-track{height:820vh;position:relative;pointer-events:none}
+
+/* Spatial 3D Viewport */
+#viewport{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  perspective:1100px;
+  perspective-origin:50% 50%;
+  background:
+    radial-gradient(ellipse 65% 55% at 78% 22%,rgba(146,134,255,.085),transparent 65%),
+    radial-gradient(ellipse 60% 50% at 20% 82%,rgba(109,240,200,.06),transparent 65%),
+    #050507;
+}
+
+#world3d{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:4;
+  display:block;
+  pointer-events:none;
+}
+
+/* Top frosted navigation bar */
+.bar{
+  position:fixed;
+  top:env(safe-area-inset-top,0px);
+  left:0;
+  right:0;
+  z-index:40;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:1.15rem 5vw;
+  background:linear-gradient(to bottom,rgba(5,5,7,.72),transparent);
+  pointer-events:none;
+}
+.bar>*{pointer-events:auto}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:.55rem;
+  font-size:14px;
+  font-weight:500;
+  letter-spacing:-.015em;
+  color:var(--fg);
+}
+.brand i{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--mint);
+}
+.hud-nav{
+  display:flex;
+  align-items:center;
+  gap:1.5rem;
+  padding:.42rem 1.15rem;
+  border-radius:99px;
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  backdrop-filter:saturate(180%) blur(22px);
+  -webkit-backdrop-filter:saturate(180%) blur(22px);
+}
+.nav-btn{
+  background:none;
+  border:0;
+  font-size:12.5px;
+  font-weight:400;
+  color:var(--mut);
+  transition:color .25s ease;
+}
+.nav-btn:hover,.nav-btn.on{color:var(--fg)}
+
+/* Right-edge spatial depth ticks */
+#z-hud{
+  position:fixed;
+  right:2.2vw;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:35;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:.9rem;
+}
+.z-dot{
+  display:flex;
+  align-items:center;
+  gap:.55rem;
+  background:none;
+  border:0;
+  padding:3px 0;
+  color:var(--mut);
+  font-size:11px;
+}
+.z-dot span{opacity:0;transform:translateX(4px);transition:opacity .25s,transform .25s}
+.z-dot:hover span,.z-dot.on span{opacity:1;transform:none;color:var(--fg)}
+.z-dot i{width:12px;height:1px;background:rgba(255,255,255,.22);transition:width .3s,background .3s}
+.z-dot.on i{width:22px;background:var(--fg)}
+
+/* 3D Spatial Stage */
+#tunnel-stage{
+  position:absolute;
+  inset:0;
+  transform-style:preserve-3d;
+  z-index:10;
+  pointer-events:none;
+}
+
+/* Angled 3D Wall Inscriptions mounted on the left & right tunnel walls */
+.wall-thought{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:min(380px,36vw);
+  padding:1.4rem 1.6rem;
+  border-radius:20px;
+  background:rgba(16,17,22,.46);
+  border:1px solid rgba(255,255,255,.085);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  transform-style:preserve-3d;
+  will-change:transform,opacity;
+  pointer-events:none;
+  opacity:0;
+  visibility:hidden;
+}
+.wall-thought .wt-num{
+  display:block;
+  font:400 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  color:var(--mint);
+  letter-spacing:.08em;
+  margin-bottom:.65rem;
+  opacity:.85;
+}
+.wall-thought blockquote{
+  font-family:'Instrument Serif',Georgia,serif;
+  font-size:clamp(1.45rem,2.3vw,2rem);
+  line-height:1.15;
+  letter-spacing:-.015em;
+  color:var(--fg);
+  margin-bottom:.6rem;
+}
+.wall-thought p{
+  font-size:13.5px;
+  line-height:1.55;
+  color:var(--mut);
+}
+
+/* Focal Chambers */
+.station{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  padding:5.5rem 6vw 4.5rem;
+  transform-style:preserve-3d;
+  will-change:transform,opacity;
+  pointer-events:none;
+  opacity:0;
+  visibility:hidden;
+}
+.station.active{pointer-events:auto}
+.station-inner{
+  width:100%;
+  max-width:1120px;
+  margin:0 auto;
+  transform-style:preserve-3d;
+}
+
+/* Typography */
+.eyebrow{
+  display:inline-block;
+  font-size:12.5px;
+  font-weight:500;
+  letter-spacing:.02em;
+  color:var(--mut);
+  margin-bottom:.9rem;
+}
+.hero-title{
+  font-size:clamp(2.9rem,6.5vw,5.8rem);
+  line-height:.98;
+  letter-spacing:-.035em;
+  font-weight:500;
+  color:var(--fg);
+  max-width:14ch;
+}
+.hero-title .serif-accent{
+  font-family:'Instrument Serif',Georgia,serif;
+  font-weight:400;
+  font-style:italic;
+  background:linear-gradient(110deg,var(--fg) 15%,var(--vio) 60%,var(--mint) 95%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.sec-title{
+  font-size:clamp(2.2rem,4.8vw,4.1rem);
+  line-height:1.02;
+  letter-spacing:-.03em;
+  font-weight:500;
+  color:var(--fg);
+}
+.sec-title .serif-accent{
+  font-family:'Instrument Serif',Georgia,serif;
+  font-weight:400;
+  font-style:italic;
+  color:var(--mint);
+}
+.lead{
+  margin-top:1.15rem;
+  max-width:42ch;
+  color:var(--mut);
+  font-size:clamp(.98rem,1.25vw,1.12rem);
+  line-height:1.6;
+}
+
+/* Arrival CTA */
+.hero-actions{
+  display:flex;
+  align-items:center;
+  gap:1.4rem;
+  margin-top:2rem;
+}
+.cta-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:.55rem;
+  padding:.82rem 1.55rem;
+  border-radius:99px;
+  background:var(--fg);
+  color:#050507;
+  font-weight:500;
+  font-size:14.5px;
+  border:0;
+  transition:transform .3s cubic-bezier(.22,1,.36,1),background .25s;
+}
+.cta-pill:hover{transform:translateY(-2px);background:#fff}
+.subtle-cue{font-size:13px;color:var(--mut)}
+
+/* Chamber 1: Craft & 3D Spatial Orbit */
+.orbit-layout{
+  display:grid;
+  grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);
+  align-items:center;
+  gap:2.5rem;
+}
+.orbit-scene{
+  position:relative;
+  height:clamp(280px,45vh,410px);
+  perspective:900px;
+  transform-style:preserve-3d;
+}
+.orbit-ring{position:absolute;inset:0;transform-style:preserve-3d}
+.orb-chip{
+  position:absolute;
+  left:50%;
+  top:50%;
+  padding:.5rem 1.05rem;
+  border-radius:99px;
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  backdrop-filter:saturate(180%) blur(16px);
+  -webkit-backdrop-filter:saturate(180%) blur(16px);
+  font-size:13.5px;
+  font-weight:400;
+  white-space:nowrap;
+  will-change:transform,opacity;
+  transition:border-color .25s,color .25s;
+}
+.orb-chip:hover{border-color:var(--mint);color:var(--mint)}
+
+/* Chamber 2: Selected Work (7-Card Deck) */
+.deck-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:1.1rem}
+.deck{
+  position:relative;
+  height:clamp(290px,45vh,410px);
+  perspective:1300px;
+  --sp:clamp(34px,6.8vw,96px);
+  --rm:4.5deg;
+  margin-top:.4rem;
+}
+.deck:hover{--sp:clamp(54px,10.5vw,156px);--rm:2.6deg}
+.cd{
+  --k:calc(var(--i) - 3);
+  --tx:calc(var(--k) * var(--sp));
+  --rot:calc(var(--k) * var(--rm));
+  --ty:calc(var(--k) * var(--k) * 7px);
+  --w:clamp(146px,15.5vw,212px);
+  position:absolute;
+  left:50%;
+  bottom:0;
+  width:var(--w);
+  margin-left:calc(var(--w) / -2);
+  aspect-ratio:5/7;
+  padding:0;
+  border:0;
+  background:none;
+  border-radius:18px;
+  text-align:left;
+  z-index:var(--i);
+  transform-origin:50% 135%;
+  transform:translate3d(var(--tx),var(--ty),0) rotate(var(--rot)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--s,1));
+  transition:transform .5s cubic-bezier(.22,1,.36,1);
+}
+.cd:hover{--rot:0deg;--s:1.09;--ty:-40px;z-index:20}
+.face{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  border-radius:18px;
+  overflow:hidden;
+  background:linear-gradient(165deg,rgba(32,34,46,.92),rgba(11,12,17,.98));
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 32px 60px -24px rgba(0,0,0,.92),inset 0 1px 0 rgba(255,255,255,.18);
+}
+.art{
+  flex:1;
+  position:relative;
+  display:block;
+  background:radial-gradient(circle at 30% 28%,hsla(var(--h),68%,60%,.65),hsla(calc(var(--h) + 40),58%,32%,.35) 55%,#0b0c11 100%);
+}
+.art::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 45%,#0b0c11)}
+.info{display:block;padding:.25rem 1rem 1.05rem;position:relative}
+.info h3{font-family:'Instrument Serif',serif;font-weight:400;font-size:1.48rem;line-height:1.05}
+.info p{font-size:12px;line-height:1.38;color:var(--mut);margin-top:.35rem}
+.foil{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  mix-blend-mode:overlay;
+  opacity:0;
+  transition:opacity .3s;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.45),transparent 48%),linear-gradient(115deg,transparent 20%,var(--mint) 40%,var(--vio) 58%,transparent 80%);
+  background-size:100% 100%,250% 250%;
+  background-position:0 0,var(--bx,50%) var(--by,50%);
+}
+.cd:hover .foil,.bigc .foil{opacity:.85}
+
+/* Chamber 3: Proof (GitHub & LeetCode Frosted Monoliths) */
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));
+  gap:18px;
+  max-width:960px;
+}
+.glass-card{
+  position:relative;
+  border-radius:20px;
+  padding:1.4rem 1.5rem;
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  backdrop-filter:saturate(180%) blur(24px);
+  -webkit-backdrop-filter:saturate(180%) blur(24px);
+  display:flex;
+  flex-direction:column;
+  gap:1rem;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 24px 48px -20px rgba(0,0,0,.6);
+  transition:transform .4s cubic-bezier(.22,1,.36,1),border-color .3s;
+}
+.glass-card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.24)}
+.stat-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+.stat-head small{color:var(--mut);font-size:12px;display:block;margin-bottom:.15rem}
+.stat-head h3{font-size:1.35rem;font-weight:500;letter-spacing:-.02em}
+.stat-meta{font:400 12.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mint)}
+.hm-wrap{overflow-x:auto;padding-bottom:4px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.15) transparent}
+.hm{display:grid;grid-template-rows:repeat(7,10px);grid-auto-flow:column;grid-auto-columns:10px;gap:3px;width:max-content}
+.hm i{display:block;width:10px;height:10px;border-radius:2.5px;background:rgba(255,255,255,.055);transition:transform .15s}
+.hm i:hover{transform:scale(1.35);outline:1px solid rgba(255,255,255,.45)}
+.hm i[data-l="1"]{background:#0e4429}
+.hm i[data-l="2"]{background:#006d32}
+.hm i[data-l="3"]{background:#26a641}
+.hm i[data-l="4"]{background:#39d353}
+.stat-foot{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;font-size:12.5px;color:var(--mut)}
+.lc-split{display:flex;gap:.45rem;flex-wrap:wrap;font:400 11.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+.lc-split em{font-style:normal;border:1px solid var(--hair);border-radius:99px;padding:.12rem .6rem;color:var(--fg)}
+.lc-split .ez{border-color:rgba(57,211,83,.35);color:#39d353}
+.lc-split .md{border-color:rgba(255,201,138,.35);color:var(--amb)}
+.lc-split .hd{border-color:rgba(255,138,184,.35);color:var(--pk)}
+.hm-leg{display:flex;align-items:center;gap:4px;font-size:11.5px;color:var(--mut)}
+.hm-leg i{display:inline-block;width:8px;height:8px;border-radius:2px;background:rgba(255,255,255,.055)}
+.hm-leg i[data-l="1"]{background:#0e4429}
+.hm-leg i[data-l="2"]{background:#006d32}
+.hm-leg i[data-l="3"]{background:#26a641}
+.hm-leg i[data-l="4"]{background:#39d353}
+
+/* Chamber 4: Contact */
+.contact-col{max-width:580px}
+.mail{
+  display:inline-block;
+  margin-top:1.6rem;
+  border-radius:99px;
+  padding:.92rem 2rem;
+  font-size:clamp(.98rem,1.9vw,1.25rem);
+  font-weight:500;
+  background:var(--fg);
+  color:#050507;
+  border:0;
+  transition:translate .3s cubic-bezier(.22,1,.36,1),background .25s;
+}
+.mail:hover{background:var(--mint)}
+.soc{display:flex;gap:1rem 1.75rem;margin-top:2.2rem;flex-wrap:wrap}
+.soc a{
+  font-size:14px;
+  color:var(--mut);
+  border-bottom:1px solid transparent;
+  padding-bottom:2px;
+  transition:color .25s,border-color .25s;
+}
+.soc a:hover{color:var(--fg);border-color:var(--mint)}
+.foot-note{margin-top:2.5rem;color:var(--mut);font-size:12.5px;display:flex;gap:1.5rem;flex-wrap:wrap}
+
+/* Tooltip & Modal */
+#pv{
+  position:fixed;
+  left:0;
+  top:0;
+  z-index:60;
+  max-width:290px;
+  padding:.75rem 1rem;
+  border-radius:12px;
+  background:rgba(16,17,22,.92);
+  border:1px solid var(--glass-border);
+  backdrop-filter:saturate(180%) blur(20px);
+  color:var(--amb);
+  font:400 12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;
+  pointer-events:none;
+  opacity:0;
+  scale:.94;
+  transform-origin:0 0;
+  transition:scale .2s cubic-bezier(.22,1,.36,1),opacity .18s;
+}
+#pv.on{opacity:1;scale:1}
+#pv small{display:block;color:var(--mut);font-size:11px;margin-bottom:.2rem}
+.cr{display:inline-block;width:6px;height:1em;background:var(--mint);vertical-align:-2px;margin-left:2px;animation:cb 1s steps(1) infinite}
+@keyframes cb{50%{opacity:0}}
+
+#ov{position:fixed;inset:0;z-index:70;display:none;place-items:center;padding:6vw;background:rgba(5,5,7,.84);backdrop-filter:saturate(180%) blur(24px);-webkit-backdrop-filter:saturate(180%) blur(24px)}
+#ov.on{display:grid}
+.wrap{display:grid;grid-template-columns:auto minmax(0,440px);gap:clamp(2rem,6vw,5rem);align-items:center;max-height:100%;overflow:auto;perspective:1200px}
+.bigc{position:relative;width:clamp(220px,24vw,310px);aspect-ratio:5/7;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .4s cubic-bezier(.22,1,.36,1);animation:fi .75s cubic-bezier(.2,1.1,.3,1)}
+@keyframes fi{from{transform:rotateY(-90deg) scale(.7);opacity:0}}
+.pn{animation:up .65s .12s both cubic-bezier(.22,1,.36,1)}
+@keyframes up{from{opacity:0;translate:0 20px}}
+.pn h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(2.2rem,4.5vw,3.4rem);margin-bottom:.35rem}
+.pn .tg{color:var(--mut);margin-bottom:1.4rem}
+.uc{border-left:1.5px solid var(--mint);padding-left:1rem;margin-bottom:1.2rem;color:var(--amb);font:400 13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;min-height:4em}
+.pn p.ds{margin-bottom:1.2rem;opacity:.9;line-height:1.6}
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.5rem}
+.tags li{border:1px solid var(--hair);border-radius:99px;padding:.15rem .8rem;font-size:12.5px;color:var(--mut)}
+.pn a.lk{display:inline-block;background:var(--fg);color:#050507;padding:.6rem 1.4rem;border-radius:99px;font-weight:500;font-size:14px}
+.x{position:absolute;right:5vw;top:4vh;background:var(--glass);border:1px solid var(--glass-border);border-radius:50%;width:40px;height:40px;font-size:18px;backdrop-filter:blur(14px)}
+
+/* Responsive */
+@media(max-width:900px){
+  .orbit-layout{grid-template-columns:1fr}
+  .hud-nav{display:none}
+  #z-hud{right:1rem}
+  .z-dot span{display:none}
+  .station{padding:5rem 5vw 4.5rem;align-items:flex-end;overflow-y:auto}
+  .wall-thought{width:min(280px,76vw);padding:1rem 1.15rem}
+  .deck{height:290px}
+  .wrap{grid-template-columns:1fr;justify-items:center}
+}
+@media(prefers-reduced-motion:reduce){
+  *,::before,::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div id="scroll-track" aria-hidden="true"></div>
+
+<div id="viewport">
+  <canvas id="world3d" aria-hidden="true"></canvas>
+
+  <header class="bar">
+    <a href="#top" class="brand" id="brand-jump"><i></i><span>Soumyadeep Dolui</span></a>
+    <nav class="hud-nav" aria-label="Primary">
+      <button class="nav-btn on" data-go="0">Arrival</button>
+      <button class="nav-btn" data-go="1">Craft</button>
+      <button class="nav-btn" data-go="2">Work</button>
+      <button class="nav-btn" data-go="3">Proof</button>
+      <button class="nav-btn" data-go="4">Contact</button>
+    </nav>
+  </header>
+
+  <aside id="z-hud" aria-label="Depth navigation"></aside>
+
+  <main id="tunnel-stage">
+    <!-- Philosophical Story Inscriptions mounted directly on the left & right tunnel walls -->
+    <aside class="wall-thought" data-z="750" data-side="left" aria-hidden="true">
+      <span class="wt-num">I · ON NOISE</span>
+      <blockquote>You spend years mistaking speed for direction.</blockquote>
+      <p>Then one quiet night, something you built answers back — and silence feels different forever.</p>
+    </aside>
+
+    <aside class="wall-thought" data-z="1500" data-side="right" aria-hidden="true">
+      <span class="wt-num">II · ON DEPTH</span>
+      <blockquote>Depth isn’t how fast you move through a problem.</blockquote>
+      <p>It is staying with a question long after everyone else closed the tab.</p>
+    </aside>
+
+    <aside class="wall-thought" data-z="2950" data-side="left" aria-hidden="true">
+      <span class="wt-num">III · ON SYSTEMS</span>
+      <blockquote>Every system mirrors how clearly you see the world.</blockquote>
+      <p>A machine never pretends. When it breaks, it is simply asking you to understand deeper.</p>
+    </aside>
+
+    <aside class="wall-thought" data-z="3700" data-side="right" aria-hidden="true">
+      <span class="wt-num">IV · ON CARE</span>
+      <blockquote>To build for another person is to respect their time.</blockquote>
+      <p>Hide the complexity. Leave only the clarity, the calm, and the thing that works.</p>
+    </aside>
+
+    <aside class="wall-thought" data-z="5150" data-side="left" aria-hidden="true">
+      <span class="wt-num">V · ON PATIENCE</span>
+      <blockquote>Nothing meaningful arrives all at once.</blockquote>
+      <p>It is small, unglamorous honesty compounded in the dark until the pattern holds.</p>
+    </aside>
+
+    <aside class="wall-thought" data-z="5900" data-side="right" aria-hidden="true">
+      <span class="wt-num">VI · ON BECOMING</span>
+      <blockquote>We are only ever unfinished drafts.</blockquote>
+      <p>Learning to leave the world slightly sharper, kinder, and more alive than we found it.</p>
+    </aside>
+
+    <!-- Chamber 0: Arrival (Z = 0) -->
+    <section class="station active" data-idx="0" data-z="0" data-name="Arrival">
+      <div class="station-inner" style="max-width:580px;margin-left:0">
+        <span class="eyebrow"><span id="hi"></span> · IEM Kolkata</span>
+        <h1 class="hero-title">Building intelligence that <span class="serif-accent">belongs</span> in the real world.</h1>
+        <p class="lead">Soumyadeep Dolui — 3rd-year B.Tech CSE (AI/ML). Training models in PyTorch and building the Java and Python services that carry them.</p>
+        <div class="hero-actions">
+          <button class="cta-pill" id="enter-tunnel">Enter the tunnel ↓</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chamber 1: Craft & 3D Orbit (Z = 2200) -->
+    <section class="station" data-idx="1" data-z="2200" data-name="Craft">
+      <div class="station-inner orbit-layout">
+        <div>
+          <span class="eyebrow">01 · the craft</span>
+          <h2 class="sec-title">Thought turned into <span class="serif-accent">architecture</span>.</h2>
+          <p class="lead">Between the mathematics of PyTorch and the discipline of Java, Spring Boot, FastAPI, and ESP32 — turning fragile ideas into systems that endure.</p>
+        </div>
+        <div class="orbit-scene" aria-label="3D orbiting skills">
+          <div class="orbit-ring" id="orbit-ring"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chamber 2: Selected Work (Z = 4400) -->
+    <section class="station" data-idx="2" data-z="4400" data-name="Work">
+      <div class="station-inner">
+        <div class="deck-head">
+          <div>
+            <span class="eyebrow">02 · selected work</span>
+            <h2 class="sec-title">Seven builds, <span class="serif-accent">shipped</span>.</h2>
+          </div>
+          <span class="subtle-cue">Click any card to inspect</span>
+        </div>
+        <div class="deck" id="deck"></div>
+      </div>
+    </section>
+
+    <!-- Chamber 3: Proof (Z = 6600) -->
+    <section class="station" data-idx="3" data-z="6600" data-name="Proof">
+      <div class="station-inner">
+        <span class="eyebrow">03 · proof of work</span>
+        <h2 class="sec-title" style="margin-bottom:1.6rem">Quiet consistency, <span class="serif-accent">measured</span>.</h2>
+        <div class="stats-grid">
+          <a class="glass-card" href="https://github.com/SoumyadeepXD" target="_blank" rel="noopener">
+            <div class="stat-head">
+              <div><small>GitHub · @SoumyadeepXD</small><h3>Contributions</h3></div>
+              <span class="stat-meta" id="gh-total">Loading…</span>
+            </div>
+            <div class="hm-wrap"><div class="hm" id="gh-hm" aria-label="GitHub contribution graph"></div></div>
+            <div class="stat-foot">
+              <span id="gh-repos">Public repos</span>
+              <span class="hm-leg">Less <i data-l="0"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i> More</span>
+            </div>
+          </a>
+          <a class="glass-card" href="https://leetcode.com/u/SoumyadeepXD" target="_blank" rel="noopener">
+            <div class="stat-head">
+              <div><small>LeetCode · @SoumyadeepXD</small><h3>Submissions</h3></div>
+              <span class="stat-meta" id="lc-total">Loading…</span>
+            </div>
+            <div class="hm-wrap"><div class="hm" id="lc-hm" aria-label="LeetCode submission graph"></div></div>
+            <div class="stat-foot">
+              <div class="lc-split" id="lc-split"><em class="ez">Easy –</em><em class="md">Med –</em><em class="hd">Hard –</em></div>
+              <span class="hm-leg">Less <i data-l="0"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i> More</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chamber 4: Contact & Horizon (Z = 8800) -->
+    <section class="station" data-idx="4" data-z="8800" data-name="Contact">
+      <div class="station-inner contact-col" style="margin-left:0">
+        <span class="eyebrow">04 · horizon · graduating June 2028</span>
+        <h2 class="sec-title" style="font-size:clamp(2.6rem,6.4vw,5.4rem)">Let’s build something <span class="serif-accent">worth keeping</span>.</h2>
+        <p class="lead">Open to SDE &amp; AI/ML engineer roles where research depth meets clean, reliable infrastructure.</p>
+        <button class="mail" id="mail">soumyadeep.dolui2312@gmail.com</button>
+        <div class="soc">
+          <a href="https://github.com/SoumyadeepXD" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://linkedin.com/in/soumyadeepxd" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://leetcode.com/u/SoumyadeepXD" target="_blank" rel="noopener">LeetCode</a>
+          <a href="https://huggingface.co/SoumyadeepXD" target="_blank" rel="noopener">HuggingFace</a>
+          <a href="mailto:soumyadeep.dolui2312@gmail.com">Email</a>
+        </div>
+        <div class="foot-note">
+          <span>© 2026 Soumyadeep Dolui</span>
+          <span id="ck"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="pv"><small>use case</small><span id="pty"></span><i class="cr"></i></div>
+<div id="ov" role="dialog" aria-modal="true" aria-label="Project details"><button class="x" id="cl" aria-label="Close">×</button><div class="wrap"><div class="bigc" id="big"></div><div class="pn" id="pn"></div></div></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const easeInOutCubic = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const rm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  // =========================================================================
+  // 1. REAL PROJECTS & SKILLS
+  // =========================================================================
+  const REPO = 'https://github.com/SoumyadeepXD';
+  const P = [
+    {n:'Aegis Shield',t:'Self-hosted LAN coding exam platform',h:230,d:'A secure, self-hosted LAN coding examination platform built with a Spring Boot 3 backend, JavaFX 21 lockdown kiosk client, WebSocket STOMP brokers, and an isolated Docker judging engine.',g:['Spring Boot 3','JavaFX 21','Docker','WebSockets'],u:'A college lab runs a proctored coding exam on its own network, with isolated Docker judging and no internet.',r:'https://github.com/SoumyadeepXD/examplatform'},
+    {n:'VAPA',t:'Vision-assisted prosthetic arm',h:170,d:'Multi-modal transradial robotic prosthetic combining two-site surface EMG, closed-loop force feedback, and RGB-D computer vision on NVIDIA Jetson Orin Nano and ESP32.',g:['Jetson Orin','ESP32','EMG','Computer Vision'],u:'Vision suggests the grip and aperture, while your muscle signal stays in full control of closing the hand.',r:'https://github.com/SoumyadeepXD/prosthetic'},
+    {n:'Vyapar Gate',t:'Local-AI agentic commerce gateway',h:35,d:'A bounded, auditable multi-agent system that lets autonomous AI buyers discover merchant catalogs and request Razorpay purchases under deterministic spending rules, with zero external AI APIs.',g:['TypeScript','Local AI','Multi-Agent','Razorpay'],u:'An AI buyer reasons over a merchant catalog locally while deterministic code gates every rupee.',r:'https://github.com/SoumyadeepXD/VYAPAR_GATE'},
+    {n:'SentixAI',t:'Explainable sentiment & emotion analysis',h:320,d:'End-to-end Explainable AI platform pairing BiLSTM + Attention and TextCNN models in PyTorch with Additive Attention, LIME, and Kernel SHAP explanations over FastAPI and Streamlit.',g:['PyTorch','FastAPI','BiLSTM','LIME / SHAP'],u:'Paste text and inspect which exact words pushed the model toward each emotion.',r:'https://github.com/SoumyadeepXD/SentixAIsharable',l:'https://senxtixai.streamlit.app/'},
+    {n:'TableQR',t:'Multi-restaurant QR ordering & GST billing',h:265,d:'Dine-in ordering and billing SaaS for Indian cafes and restaurants built with Next.js, TypeScript, and Supabase Realtime—featuring zero-login UPI ordering, live kitchen tickets, and sequential GST invoicing.',g:['Next.js','TypeScript','Supabase','Realtime'],u:'Scan a table QR, order with zero login, and send live tickets straight to the kitchen.',r:'https://github.com/SoumyadeepXD/TableQR'},
+    {n:'SentryPi',t:'Autonomous AI surveillance on Raspberry Pi',h:195,d:'Real-time surveillance monitor for Raspberry Pi powered by OpenCV and deep face-recognition embeddings, with a dark-glass web dashboard and instant Telegram intruder photo alerts.',g:['Python','OpenCV','Raspberry Pi','Telegram API'],u:'An unrecognized face on your webcam triggers an instant Telegram snapshot alert.',r:'https://github.com/SoumyadeepXD/securityrpi'},
+    {n:'MEDIBOT',t:'Symptom triage & first-aid assistant',h:145,d:'NLP symptom-to-guidance and first-aid assistant using TF-IDF and Multinomial Naive Bayes with a red-flag safety layer, confidence scores, and downloadable PDF session reports.',g:['Python','scikit-learn','NLP','Streamlit'],u:'Describe symptoms in plain English, screen out urgent red flags, and export a PDF summary.',r:'https://github.com/SoumyadeepXD/medibotNXT.ai'}
+  ];
+  const SK = ['PyTorch','HuggingFace','LoRA','LangGraph','RAG','Java','Spring Boot','FastAPI','React','TypeScript','WebSockets','ESP32'];
+
+  // =========================================================================
+  // 2. TUNNEL NAVIGATION & CHAMBERS
+  // =========================================================================
+  const stations = $$('.station');
+  const wallThoughts = $$('.wall-thought');
+  const stationZs = stations.map(st => Number(st.dataset.z || 0));
+  const MAX_Z = stationZs[stationZs.length - 1];
+  const navBtns = $$('.nav-btn');
+  const zHud = $('#z-hud');
+
+  stations.forEach((st, idx) => {
+    const b = document.createElement('button');
+    b.className = 'z-dot' + (idx === 0 ? ' on' : '');
+    b.innerHTML = `<span>${st.dataset.name}</span><i></i>`;
+    b.setAttribute('aria-label', `Jump to ${st.dataset.name}`);
+    b.addEventListener('click', () => jumpToStation(idx));
+    zHud.appendChild(b);
+  });
+  const zDots = $$('.z-dot');
+
+  function jumpToStation(idx) {
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    const targetScroll = (stationZs[clamp(idx, 0, stations.length - 1)] / MAX_Z) * maxScroll;
+    window.scrollTo({ top: targetScroll, behavior: rm ? 'auto' : 'smooth' });
+  }
+
+  navBtns.forEach(b => b.addEventListener('click', () => jumpToStation(+b.dataset.go)));
+  $('#brand-jump').addEventListener('click', e => { e.preventDefault(); jumpToStation(0); });
+  $('#enter-tunnel').addEventListener('click', () => {
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    window.scrollTo({ top: (780 / MAX_Z) * maxScroll, behavior: rm ? 'auto' : 'smooth' });
+  });
+
+  let targetCamZ = 0, camZ = 0, camVel = 0, activeIdx = 0;
+  function updateTargetZ() {
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    targetCamZ = clamp(scrollY / maxScroll, 0, 1) * MAX_Z;
+  }
+  addEventListener('scroll', updateTargetZ, { passive: true });
+  updateTargetZ();
+
+  let mx = -9999, my = -9999, pointerOn = false;
+  let normX = 0, normY = 0, smoothNormX = 0, smoothNormY = 0;
+  addEventListener('pointermove', e => {
+    mx = e.clientX;
+    my = e.clientY;
+    pointerOn = true;
+    normX = (mx / innerWidth - 0.5) * 2;
+    normY = (my / innerHeight - 0.5) * 2;
+  }, { passive: true });
+  addEventListener('pointerleave', () => { pointerOn = false; });
+
+  // =========================================================================
+  // 3. SQUARE DOT-MATRIX PORTRAIT <-> TUNNEL STARS MORPH ENGINE
+  // =========================================================================
+  const canvas = $('#world3d');
+  const ctx = canvas.getContext('2d');
+  let W = innerWidth, H = innerHeight, DPR = Math.min(devicePixelRatio || 1, 2);
+
+  function resize3D() {
+    W = innerWidth; H = innerHeight;
+    DPR = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(W * DPR);
+    canvas.height = Math.floor(H * DPR);
+  }
+  resize3D();
+  addEventListener('resize', resize3D, { passive: true });
+
+  function rotPt(p, rx, ry, rz) {
+    let x = p[0], y = p[1], z = p[2];
+    if (rx) { const c = Math.cos(rx), s = Math.sin(rx); const y1 = y * c - z * s; z = y * s + z * c; y = y1; }
+    if (ry) { const c = Math.cos(ry), s = Math.sin(ry); const x1 = x * c + z * s; z = -x * s + z * c; x = x1; }
+    if (rz) { const c = Math.cos(rz), s = Math.sin(rz); const x1 = x * c - y * s; y = x * s + y * c; x = x1; }
+    return [x, y, z];
+  }
+  function projPt(p, fov, cx, cy) {
+    const z = p[2];
+    if (z <= 18) return null;
+    const s = fov / z;
+    return [cx + p[0] * s, cy + p[1] * s, s, z];
+  }
+
+  const TUNNEL_SPAN = 3800;
+  const HOVER_RADIUS = 135;
+  let portraitDots = [];
+
+  function samplePortraitToSquareDots(img) {
+    const cols = 64;
+    const rows = 64;
+    const off = document.createElement('canvas');
+    off.width = cols;
+    off.height = rows;
+    const octx = off.getContext('2d', { willReadFrequently: true });
+
+    // Contain-fit so shoulders, hand, watch, and hair never clip
+    const ir = img.width / img.height;
+    const gr = cols / rows;
+    let dx = 0, dy = 0, dw = cols, dh = rows;
+    if (ir > gr) { dh = cols / ir; dy = (rows - dh) * 0.5; }
+    else { dw = rows * ir; dx = (cols - dw) * 0.5; }
+
+    octx.clearRect(0, 0, cols, rows);
+    octx.drawImage(img, 0, 0, img.width, img.height, dx, dy, dw, dh);
+
+    let data;
+    try { data = octx.getImageData(0, 0, cols, rows).data; }
+    catch { return false; }
+
+    const dots = [];
+    const step = 5.4;
+    const palette = [
+      [146, 134, 255],
+      [120, 190, 232],
+      [109, 240, 200],
+      [255, 201, 138]
+    ];
+
+    let hasTransparency = false;
+    for (let i = 3; i < data.length; i += 4) {
+      if (data[i] < 245) { hasTransparency = true; break; }
+    }
+
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const idx = (r * cols + c) * 4;
+        const R = data[idx], G = data[idx + 1], B = data[idx + 2], A = data[idx + 3];
+        if (A < 40) continue;
+
+        const lum = (0.299 * R + 0.587 * G + 0.114 * B) / 255;
+        if (!hasTransparency && lum < 0.14) continue;
+
+        const mxC = Math.max(R, G, B), mnC = Math.min(R, G, B);
+        const sat = mxC > 0 ? (mxC - mnC) / mxC : 0;
+        const monoVal = Math.round(58 + Math.pow(lum, 0.85) * 194);
+
+        const diag = (c / cols + r / rows) * 0.5;
+        const pal = palette[Math.min(3, Math.floor(diag * 4))];
+        let colR, colG, colB;
+        if (sat > 0.16) {
+          colR = Math.min(255, Math.round(R * 1.12));
+          colG = Math.min(255, Math.round(G * 1.12));
+          colB = Math.min(255, Math.round(B * 1.12));
+        } else {
+          const boost = 0.42 + Math.pow(lum, 0.78) * 0.68;
+          colR = Math.min(255, Math.round(pal[0] * boost));
+          colG = Math.min(255, Math.round(pal[1] * boost));
+          colB = Math.min(255, Math.round(pal[2] * boost));
+        }
+
+        const homeX = (c - cols / 2) * step;
+        const homeY = (r - rows / 2) * step;
+        const homeZ = 520;
+        const sqSize = hasTransparency ? 2.2 + lum * 2.7 : 1.7 + lum * 3.0;
+
+        const ang = Math.random() * Math.PI * 2;
+        const rad = 260 + Math.random() * 920;
+
+        dots.push({
+          hx: homeX,
+          hy: homeY,
+          hz: homeZ,
+          sx: Math.cos(ang) * rad,
+          sy: Math.sin(ang) * rad,
+          sz: Math.random() * TUNNEL_SPAN,
+          size: sqSize,
+          alpha: 0.42 + lum * 0.58,
+          mono: [monoVal, monoVal, Math.min(255, monoVal + 4)],
+          color: [colR, colG, colB],
+          colorMix: 0,
+          delay: Math.random() * 0.35,
+          swirl: (Math.random() - 0.5) * 1.6
+        });
+      }
+    }
+
+    if (dots.length < 40) return false;
+    portraitDots = dots;
+    return true;
+  }
+
+  function buildFallbackBust() {
+    const off = document.createElement('canvas');
+    off.width = 120; off.height = 150;
+    const g = off.getContext('2d');
+    g.clearRect(0, 0, 120, 150);
+    const rg = g.createRadialGradient(54, 48, 4, 60, 54, 34);
+    rg.addColorStop(0, '#f5f5f7'); rg.addColorStop(0.6, '#9a9aa0'); rg.addColorStop(1, '#2a2a30');
+    g.fillStyle = rg;
+    g.beginPath(); g.ellipse(60, 54, 24, 31, 0, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.moveTo(14, 150); g.quadraticCurveTo(60, 90, 106, 150); g.fill();
+    samplePortraitToSquareDots(off);
+  }
+
+  async function initPortraitDots() {
+    const tryUrl = url => new Promise((res, rej) => {
+      const img = new Image();
+      img.onload = () => res(samplePortraitToSquareDots(img));
+      img.onerror = rej;
+      img.src = url;
+    });
+
+    if (window.PHOTO_DATA_URL) {
+      try { if (await tryUrl(window.PHOTO_DATA_URL)) return; } catch {}
+    }
+    try { if (await tryUrl('assets/me.png')) return; } catch {}
+    try { if (await tryUrl('assets/photo.jpg')) return; } catch {}
+    buildFallbackBust();
+  }
+  initPortraitDots();
+
+  // =========================================================================
+  // 4. 3D ORBITAL SKILL SPHERE
+  // =========================================================================
+  const orbitRing = $('#orbit-ring');
+  const orbChips = SK.map((label, i) => {
+    const el = document.createElement('span');
+    el.className = 'orb-chip';
+    el.textContent = label;
+    orbitRing.appendChild(el);
+    const phi = Math.acos(1 - 2 * (i + 0.5) / SK.length);
+    const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+    return { el, x: Math.sin(phi) * Math.cos(theta), y: Math.cos(phi), z: Math.sin(phi) * Math.sin(theta) };
+  });
+
+  // =========================================================================
+  // 5. 7-CARD 3D PROJECT DECK & FROSTED MODAL
+  // =========================================================================
+  const face = p => `<span class="face"><span class="art"></span><span class="info"><h3>${p.n}</h3><p>${p.t}</p></span><span class="foil"></span></span>`;
+  function type(el, s) { clearInterval(el._t); el.textContent = ''; let i = 0; el._t = setInterval(() => { el.textContent = s.slice(0, ++i); if (i >= s.length) clearInterval(el._t); }, 22); }
+  function tilt(el) {
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, S = el.style;
+      S.setProperty('--rx', ((0.5 - y) * 20).toFixed(1) + 'deg');
+      S.setProperty('--ry', ((x - 0.5) * 24).toFixed(1) + 'deg');
+      S.setProperty('--mx', x * 100 + '%');
+      S.setProperty('--my', y * 100 + '%');
+      S.setProperty('--bx', x * 100 + '%');
+      S.setProperty('--by', y * 100 + '%');
+    });
+    el.addEventListener('pointerleave', () => { el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); });
+  }
+
+  const deck = $('#deck'), pv = $('#pv'), pty = $('#pty');
+  let tx = 0, ty = 0, px = 0, py = 0;
+  P.forEach((p, i) => {
+    const b = document.createElement('button');
+    b.className = 'cd';
+    b.style.cssText = `--i:${i};--h:${p.h}`;
+    b.setAttribute('aria-label', p.n);
+    b.innerHTML = face(p);
+    deck.appendChild(b);
+    tilt(b);
+    b.addEventListener('pointerenter', e => {
+      px = tx = Math.min(e.clientX + 26, innerWidth - 310);
+      py = ty = Math.min(e.clientY + 20, innerHeight - 110);
+      pv.classList.add('on');
+      type(pty, p.u);
+    });
+    b.addEventListener('pointerleave', () => { pv.classList.remove('on'); clearInterval(pty._t); });
+    b.addEventListener('click', () => openP(p));
+  });
+
+  const ov = $('#ov'), big = $('#big'), pn = $('#pn');
+  let lastFocus;
+  function openP(p) {
+    lastFocus = document.activeElement;
+    pv.classList.remove('on');
+    big.style.setProperty('--h', p.h);
+    big.innerHTML = face(p);
+    pn.innerHTML = `<h2>${p.n}</h2><p class="tg">${p.t}</p><div class="uc"><small>use case</small><span id="oty"></span><i class="cr"></i></div><p class="ds">${p.d}</p><ul class="tags">${p.g.map(g => `<li>${g}</li>`).join('')}</ul><div style="display:flex;gap:.8rem;flex-wrap:wrap"><a class="lk" href="${p.r || REPO}" target="_blank" rel="noopener">Open on GitHub</a>${p.l ? `<a class="lk" style="background:transparent;color:var(--mint);border:1px solid var(--mint)" href="${p.l}" target="_blank" rel="noopener">Live demo</a>` : ''}</div>`;
+    ov.classList.add('on');
+    setTimeout(() => type($('#oty'), p.u), 360);
+    $('#cl').focus();
+  }
+  function closeP() { ov.classList.remove('on'); if (lastFocus) lastFocus.focus(); }
+  tilt(big);
+  $('#cl').addEventListener('click', closeP);
+  ov.addEventListener('click', e => { if (e.target === ov) closeP(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeP(); });
+
+  // =========================================================================
+  // 6. GITHUB & LEETCODE GREEN-DOT HEATMAPS
+  // =========================================================================
+  function drawHeatmap(el, days, noun) {
+    el.innerHTML = '';
+    const frag = document.createDocumentFragment();
+    days.forEach(d => {
+      const dot = document.createElement('i');
+      if (d.l) dot.dataset.l = d.l;
+      dot.title = `${d.c} ${noun}${d.c === 1 ? '' : 's'} on ${d.date}`;
+      frag.appendChild(dot);
+    });
+    el.appendChild(frag);
+    el.parentElement.scrollLeft = el.parentElement.scrollWidth;
+  }
+  function buildBlankYear() {
+    const out = [], now = new Date(), start = new Date(now);
+    start.setDate(start.getDate() - 364);
+    start.setDate(start.getDate() - start.getDay());
+    for (let d = new Date(start); d <= now; d.setDate(d.getDate() + 1)) {
+      out.push({ date: d.toISOString().slice(0, 10), c: 0, l: 0 });
+    }
+    return out;
+  }
+  drawHeatmap($('#gh-hm'), buildBlankYear(), 'contribution');
+  drawHeatmap($('#lc-hm'), buildBlankYear(), 'submission');
+
+  (async () => {
+    try {
+      const [uRes, cRes] = await Promise.all([
+        fetch('https://api.github.com/users/SoumyadeepXD'),
+        fetch('https://github-contributions-api.jogruber.de/v4/SoumyadeepXD?y=last')
+      ]);
+      if (uRes.ok) {
+        const u = await uRes.json();
+        $('#gh-repos').textContent = `${u.public_repos} public repos · ${u.followers} followers`;
+      }
+      if (cRes.ok) {
+        const c = await cRes.json();
+        const days = (c.contributions || []).slice(-371).map(x => ({ date: x.date, c: x.count, l: x.level }));
+        const total = c.total && c.total.lastYear != null ? c.total.lastYear : days.reduce((a, b) => a + b.c, 0);
+        $('#gh-total').textContent = `${total.toLocaleString()} in the last year`;
+        drawHeatmap($('#gh-hm'), days, 'contribution');
+      } else { $('#gh-total').textContent = 'View on GitHub →'; }
+    } catch { $('#gh-total').textContent = 'View on GitHub →'; }
+  })();
+
+  (async () => {
+    const urls = [
+      'https://leetcode-api-faisalshohag.vercel.app/SoumyadeepXD',
+      'https://alfa-leetcode-api.onrender.com/userProfile/SoumyadeepXD'
+    ];
+    for (const url of urls) {
+      try {
+        const r = await fetch(url);
+        if (!r.ok) continue;
+        const d = await r.json();
+        if (!d || d.totalSolved == null) continue;
+        $('#lc-total').textContent = `${d.totalSolved} solved`;
+        $('#lc-split').innerHTML = `<em class="ez">Easy ${d.easySolved}</em><em class="md">Med ${d.mediumSolved}</em><em class="hd">Hard ${d.hardSolved}</em>`;
+        let cal = d.submissionCalendar || {};
+        if (typeof cal === 'string') cal = JSON.parse(cal);
+        const byDay = {};
+        for (const [ts, cnt] of Object.entries(cal)) {
+          const k = new Date(+ts * 1000).toISOString().slice(0, 10);
+          byDay[k] = (byDay[k] || 0) + Number(cnt);
+        }
+        const days = buildBlankYear().map(x => {
+          const c = byDay[x.date] || 0;
+          const l = c === 0 ? 0 : c === 1 ? 1 : c <= 3 ? 2 : c <= 6 ? 3 : 4;
+          return { date: x.date, c, l };
+        });
+        drawHeatmap($('#lc-hm'), days, 'submission');
+        return;
+      } catch {}
+    }
+    $('#lc-total').textContent = 'View on LeetCode →';
+  })();
+
+  // =========================================================================
+  // 7. GREETING, CLOCK & EMAIL COPY
+  // =========================================================================
+  const hr = +new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata', hour: 'numeric', hour12: false }) % 24;
+  $('#hi').textContent = hr < 5 ? 'Quiet hours' : hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : hr < 22 ? 'Good evening' : 'Late night';
+
+  const ck = $('#ck');
+  function clk() {
+    const t = new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit' });
+    if (ck) ck.textContent = `Kolkata · ${t} IST`;
+  }
+  clk(); setInterval(clk, 20000);
+
+  $('#mail').addEventListener('click', e => {
+    const b = e.currentTarget, t = b.textContent;
+    try { navigator.clipboard.writeText(t); } catch {}
+    b.textContent = 'Copied';
+    setTimeout(() => b.textContent = t, 1400);
+  });
+  $('#mail').addEventListener('pointermove', e => {
+    const b = e.currentTarget, r = b.getBoundingClientRect();
+    b.style.translate = `${(e.clientX - r.left - r.width / 2) * 0.18}px ${(e.clientY - r.top - r.height / 2) * 0.25}px`;
+  });
+  $('#mail').addEventListener('pointerleave', e => e.currentTarget.style.translate = '');
+
+  // =========================================================================
+  // 8. UNIFIED 60FPS SPATIAL & SQUARE-DOT PORTRAIT-TO-STAR ENGINE
+  // =========================================================================
+  const stage = $('#tunnel-stage');
+
+  function frame(now) {
+    camVel = targetCamZ - camZ;
+    camZ = rm ? targetCamZ : lerp(camZ, targetCamZ, 0.085);
+    smoothNormX = lerp(smoothNormX, normX, 0.07);
+    smoothNormY = lerp(smoothNormY, normY, 0.07);
+
+    let nearest = 0, bestD = Infinity;
+    for (let i = 0; i < stationZs.length; i++) {
+      const d = Math.abs(camZ - stationZs[i]);
+      if (d < bestD) { bestD = d; nearest = i; }
+    }
+    if (nearest !== activeIdx) {
+      activeIdx = nearest;
+      navBtns.forEach((b, i) => b.classList.toggle('on', i === activeIdx));
+      zDots.forEach((d, i) => d.classList.toggle('on', i === activeIdx));
+    }
+
+    const tiltX = (-smoothNormY * 2.2).toFixed(2);
+    const tiltY = (smoothNormX * 2.8).toFixed(2);
+    stage.style.transform = rm ? '' : `rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
+
+    for (let i = 0; i < stations.length; i++) {
+      const st = stations[i];
+      const relZ = -(stationZs[i] - camZ);
+      const isVisible = relZ > -1650 && relZ < 420;
+      if (!isVisible) {
+        st.style.opacity = '0';
+        st.style.visibility = 'hidden';
+        st.classList.remove('active');
+        continue;
+      }
+      st.style.visibility = 'visible';
+      let alpha = 1;
+      if (relZ > 60) alpha = clamp(1 - (relZ - 60) / 340, 0, 1);
+      else if (relZ < -220) alpha = clamp(1 - (-220 - relZ) / 980, 0, 1);
+      st.style.opacity = alpha.toFixed(3);
+      st.style.transform = `translate3d(${(-smoothNormX * 12).toFixed(1)}px, ${(-smoothNormY * 8).toFixed(1)}px, ${relZ.toFixed(1)}px)`;
+      if (Math.abs(relZ) < 500 && alpha > 0.5) st.classList.add('active');
+      else st.classList.remove('active');
+    }
+
+    const isNarrow = W < 880;
+    const wallXDist = isNarrow ? Math.min(180, W * 0.25) : Math.min(510, W * 0.36);
+    const wallAngle = isNarrow ? 22 : 38;
+
+    for (let i = 0; i < wallThoughts.length; i++) {
+      const wt = wallThoughts[i];
+      const targetZ = Number(wt.dataset.z || 0);
+      const relZ = -(targetZ - camZ);
+      if (relZ < -1800 || relZ > 360) {
+        wt.style.opacity = '0';
+        wt.style.visibility = 'hidden';
+        continue;
+      }
+      wt.style.visibility = 'visible';
+      const isLeft = wt.dataset.side === 'left';
+      const xPos = isLeft ? -wallXDist : wallXDist;
+      const yPos = isLeft ? -24 : 24;
+      const rotY = isLeft ? wallAngle : -wallAngle;
+
+      let alpha = 1;
+      if (relZ > -60) alpha = clamp(1 - (relZ + 60) / 340, 0, 1);
+      else if (relZ < -420) alpha = clamp(1 - (-420 - relZ) / 1100, 0, 1);
+
+      wt.style.opacity = (alpha * 0.96).toFixed(3);
+      wt.style.transform = `translate(-50%, -50%) translate3d(${xPos}px, ${yPos}px, ${relZ.toFixed(1)}px) rotateY(${rotY}deg)`;
+    }
+
+    if (Math.abs(camZ - stationZs[1]) < 1700) {
+      const rY = now * 0.00038 + smoothNormX * 0.5;
+      const rX = 0.22 + smoothNormY * 0.35;
+      const rad = Math.min(180, W * 0.19);
+      for (const chip of orbChips) {
+        const rp = rotPt([chip.x * rad, chip.y * rad * 0.85, chip.z * rad], rX, rY, 0);
+        const depthNorm = (rp[2] + rad) / (2 * rad);
+        const sc = 0.72 + (1 - depthNorm) * 0.44;
+        chip.el.style.transform = `translate3d(${rp[0].toFixed(1)}px, ${rp[1].toFixed(1)}px, 0) translate(-50%, -50%) scale(${sc.toFixed(3)})`;
+        chip.el.style.opacity = (0.24 + (1 - depthNorm) * 0.76).toFixed(2);
+        chip.el.style.zIndex = String(Math.round((1 - depthNorm) * 100));
+      }
+    }
+
+    px += (tx - px) * 0.16;
+    py += (ty - py) * 0.16;
+    pv.style.translate = `${px.toFixed(1)}px ${py.toFixed(1)}px`;
+
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    const fov = Math.min(W, H) * 0.94;
+    const cx = W * 0.5 - smoothNormX * 36;
+    const cy = H * 0.5 - smoothNormY * 24;
+
+    const ringCount = 14;
+    const ringStep = TUNNEL_SPAN / ringCount;
+    const radX = Math.max(580, W * 0.62);
+    const radY = Math.max(420, H * 0.6);
+
+    for (let r = 0; r < ringCount; r++) {
+      const z = ((r * ringStep - camZ * 0.85) % TUNNEL_SPAN + TUNNEL_SPAN) % TUNNEL_SPAN;
+      if (z < 120) continue;
+      const fade = clamp(1 - z / TUNNEL_SPAN, 0, 1) * clamp((z - 120) / 220, 0, 1);
+      const pCenter = projPt([0, 0, z], fov, cx, cy);
+      if (!pCenter) continue;
+      ctx.strokeStyle = r % 4 === 0
+        ? `rgba(109,240,200,${(fade * 0.095).toFixed(3)})`
+        : `rgba(255,255,255,${(fade * 0.048).toFixed(3)})`;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.ellipse(pCenter[0], pCenter[1], radX * pCenter[2], radY * pCenter[2], 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    let scatter = 1;
+    if (camZ < 1400) {
+      scatter = clamp(camZ / 1350, 0, 1);
+    } else if (camZ > MAX_Z - 1400) {
+      scatter = clamp((MAX_Z - camZ) / 1350, 0, 1);
+    }
+
+    const pOffX = isNarrow ? 0 : 195;
+    const pOffY = isNarrow ? -135 : 4;
+    const pOffZ = isNarrow ? 700 : 520;
+    const pYaw = rm ? 0 : smoothNormX * 0.16;
+    const pPitch = rm ? 0 : smoothNormY * 0.11;
+    const streak = clamp(Math.abs(camVel) * 0.25, 0, 110);
+
+    for (let i = 0; i < portraitDots.length; i++) {
+      const d = portraitDots[i];
+      const localT = clamp((scatter - d.delay * 0.45) / (1 - d.delay * 0.45), 0, 1);
+      const e = easeInOutCubic(localT);
+
+      const hp = rotPt([d.hx, d.hy, 0], pPitch, pYaw, 0);
+      const hx3 = pOffX + hp[0];
+      const hy3 = pOffY + hp[1];
+      const hz3 = pOffZ + hp[2];
+
+      let sz = ((d.sz - camZ * 1.05) % TUNNEL_SPAN + TUNNEL_SPAN) % TUNNEL_SPAN;
+      if (sz < 45) sz += TUNNEL_SPAN;
+
+      const swirlAngle = d.swirl * Math.sin(e * Math.PI);
+      const ix = lerp(hx3, d.sx, e) + Math.sin(swirlAngle) * 70 * Math.sin(e * Math.PI);
+      const iy = lerp(hy3, d.sy, e) + Math.cos(swirlAngle) * 40 * Math.sin(e * Math.PI);
+      const iz = lerp(hz3, sz, e);
+
+      const pr = projPt([ix, iy, iz], fov, cx, cy);
+      if (!pr) continue;
+
+      const sx = pr[0], sy = pr[1], sc = pr[2];
+
+      let targetMix = 0;
+      if (pointerOn && e < 0.45) {
+        const dist = Math.hypot(mx - sx, my - sy);
+        if (dist < HOVER_RADIUS) {
+          targetMix = 1 - dist / HOVER_RADIUS;
+        }
+      }
+      d.colorMix = lerp(d.colorMix, targetMix, 0.18);
+
+      const rCol = Math.round(lerp(d.mono[0], d.color[0], d.colorMix));
+      const gCol = Math.round(lerp(d.mono[1], d.color[1], d.colorMix));
+      const bCol = Math.round(lerp(d.mono[2], d.color[2], d.colorMix));
+
+      const starAlpha = clamp(1 - iz / TUNNEL_SPAN, 0.08, 0.85);
+      const dotAlpha = lerp(d.alpha, starAlpha, e);
+      const boostScale = 1 + d.colorMix * 0.28;
+      const sqSide = lerp(d.size * sc * 0.56 * boostScale, Math.max(1.2, 2.2 * sc), e);
+
+      ctx.fillStyle = `rgba(${rCol},${gCol},${bCol},${dotAlpha.toFixed(3)})`;
+
+      if (e > 0.65 && streak > 8) {
+        const p2 = projPt([ix, iy, iz + streak * e], fov, cx, cy);
+        if (p2) {
+          ctx.strokeStyle = `rgba(${rCol},${gCol},${bCol},${(dotAlpha * 0.85).toFixed(3)})`;
+          ctx.lineWidth = Math.max(1, sqSide);
+          ctx.beginPath();
+          ctx.moveTo(sx, sy);
+          ctx.lineTo(p2[0], p2[1]);
+          ctx.stroke();
+          continue;
+        }
+      }
+
+      const half = sqSide * 0.5;
+      ctx.fillRect(sx - half, sy - half, sqSide, sqSide);
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
