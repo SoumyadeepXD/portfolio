@@ -100,6 +100,12 @@ button{font:inherit;color:inherit;cursor:pointer}
   border-radius:50%;
   background:var(--mint);
 }
+.mob-step{
+  display:none;
+  font:400 11.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  color:var(--mut);
+  letter-spacing:.04em;
+}
 .hud-nav{
   display:flex;
   align-items:center;
@@ -502,16 +508,77 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pn a.lk{display:inline-block;background:var(--fg);color:#050507;padding:.6rem 1.4rem;border-radius:99px;font-weight:500;font-size:14px}
 .x{position:absolute;right:5vw;top:4vh;background:var(--glass);border:1px solid var(--glass-border);border-radius:50%;width:40px;height:40px;font-size:18px;backdrop-filter:blur(14px)}
 
-/* Responsive */
-@media(max-width:900px){
-  .orbit-layout{grid-template-columns:1fr}
-  .hud-nav{display:none}
-  #z-hud{right:1rem}
-  .z-dot span{display:none}
-  .station{padding:5rem 5vw 4.5rem;align-items:flex-end;overflow-y:auto}
-  .wall-thought{width:min(280px,76vw);padding:1rem 1.15rem}
-  .deck{height:290px}
-  .wrap{grid-template-columns:1fr;justify-items:center}
+/* Dedicated Mobile View (<= 880px) — Desktop (> 880px) remains untouched */
+@media(max-width:880px){
+  .bar{padding:1rem 5vw}
+  .mob-step{display:inline-block}
+  .hud-nav{
+    position:fixed;
+    left:50%;
+    bottom:max(14px,env(safe-area-inset-bottom));
+    transform:translateX(-50%);
+    z-index:45;
+    gap:.9rem;
+    padding:.5rem 1.1rem;
+    max-width:calc(100vw - 24px);
+    box-shadow:0 12px 32px rgba(0,0,0,.65);
+  }
+  .nav-btn{font-size:12px}
+  #z-hud{display:none}
+  .station{
+    padding:4.2rem 5vw 5.6rem;
+    align-items:flex-end;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  .station[data-idx="1"],
+  .station[data-idx="2"],
+  .station[data-idx="3"]{align-items:center}
+  .hero-title{font-size:clamp(2.15rem,9vw,3rem);max-width:100%}
+  .sec-title{font-size:clamp(1.85rem,7.8vw,2.6rem)}
+  .lead{font-size:14.5px;margin-top:.75rem;line-height:1.52}
+  .eyebrow{font-size:11.5px;margin-bottom:.6rem}
+  .hero-actions{margin-top:1.25rem}
+  .cta-pill{padding:.72rem 1.3rem;font-size:13.5px}
+  .wall-thought{width:min(330px,86vw);padding:1.2rem 1.3rem}
+  .wall-thought blockquote{font-size:1.45rem}
+  .orbit-layout{grid-template-columns:1fr;gap:1.2rem}
+  .orbit-scene{height:220px}
+  .orb-chip{padding:.4rem .82rem;font-size:12.5px}
+  .deck-head{margin-bottom:.65rem}
+  .deck{
+    display:flex;
+    gap:14px;
+    height:auto;
+    overflow-x:auto;
+    overflow-y:hidden;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    padding:6px 2px 14px;
+    scrollbar-width:none;
+    perspective:none;
+  }
+  .deck::-webkit-scrollbar{display:none}
+  .cd{
+    position:relative;
+    left:auto;
+    bottom:auto;
+    margin-left:0;
+    flex:0 0 198px;
+    width:198px;
+    transform:none!important;
+    scroll-snap-align:center;
+  }
+  .stats-grid{gap:12px}
+  .glass-card{padding:1.05rem 1.15rem;gap:.75rem;border-radius:16px}
+  .hm{grid-template-rows:repeat(7,8px);grid-auto-columns:8px;gap:2.5px}
+  .hm i{width:8px;height:8px;border-radius:2px}
+  .mail{margin-top:1.15rem;padding:.8rem 1.4rem;font-size:14px}
+  .soc{gap:.7rem 1.25rem;margin-top:1.35rem}
+  .foot-note{margin-top:1.25rem;font-size:12px}
+  .wrap{grid-template-columns:1fr;justify-items:center;gap:1.5rem}
+  .bigc{width:175px}
+  #pv{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){
   *,::before,::after{animation:none!important;transition:none!important}
@@ -526,6 +593,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
   <header class="bar">
     <a href="#top" class="brand" id="brand-jump"><i></i><span>Soumyadeep Dolui</span></a>
+    <span class="mob-step" id="mob-step">01 / 05</span>
     <nav class="hud-nav" aria-label="Primary">
       <button class="nav-btn on" data-go="0">Arrival</button>
       <button class="nav-btn" data-go="1">Craft</button>
@@ -742,6 +810,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 
   let mx = -9999, my = -9999, pointerOn = false;
   let normX = 0, normY = 0, smoothNormX = 0, smoothNormY = 0;
+  let touchFadeTimer = null;
+
   addEventListener('pointermove', e => {
     mx = e.clientX;
     my = e.clientY;
@@ -750,6 +820,25 @@ button{font:inherit;color:inherit;cursor:pointer}
     normY = (my / innerHeight - 0.5) * 2;
   }, { passive: true });
   addEventListener('pointerleave', () => { pointerOn = false; });
+
+  addEventListener('touchstart', e => {
+    if (!e.touches || !e.touches[0]) return;
+    mx = e.touches[0].clientX;
+    my = e.touches[0].clientY;
+    pointerOn = true;
+    clearTimeout(touchFadeTimer);
+  }, { passive: true });
+  addEventListener('touchmove', e => {
+    if (!e.touches || !e.touches[0]) return;
+    mx = e.touches[0].clientX;
+    my = e.touches[0].clientY;
+    pointerOn = true;
+    clearTimeout(touchFadeTimer);
+  }, { passive: true });
+  addEventListener('touchend', () => {
+    clearTimeout(touchFadeTimer);
+    touchFadeTimer = setTimeout(() => { pointerOn = false; }, 1100);
+  }, { passive: true });
 
   // =========================================================================
   // 3. SQUARE DOT-MATRIX PORTRAIT <-> TUNNEL STARS MORPH ENGINE
@@ -1087,6 +1176,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   // 8. UNIFIED 60FPS SPATIAL & SQUARE-DOT PORTRAIT-TO-STAR ENGINE
   // =========================================================================
   const stage = $('#tunnel-stage');
+  const mobStep = $('#mob-step');
 
   function frame(now) {
     camVel = targetCamZ - camZ;
@@ -1103,6 +1193,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       activeIdx = nearest;
       navBtns.forEach((b, i) => b.classList.toggle('on', i === activeIdx));
       zDots.forEach((d, i) => d.classList.toggle('on', i === activeIdx));
+      if (mobStep) mobStep.textContent = `0${activeIdx + 1} / 0${stations.length}`;
     }
 
     const tiltX = (-smoothNormY * 2.2).toFixed(2);
@@ -1129,9 +1220,9 @@ button{font:inherit;color:inherit;cursor:pointer}
       else st.classList.remove('active');
     }
 
-    const isNarrow = W < 880;
-    const wallXDist = isNarrow ? Math.min(180, W * 0.25) : Math.min(510, W * 0.36);
-    const wallAngle = isNarrow ? 22 : 38;
+    const isNarrow = W <= 880;
+    const wallXDist = isNarrow ? 0 : Math.min(510, W * 0.36);
+    const wallAngle = isNarrow ? 0 : 38;
 
     for (let i = 0; i < wallThoughts.length; i++) {
       const wt = wallThoughts[i];
@@ -1144,8 +1235,8 @@ button{font:inherit;color:inherit;cursor:pointer}
       }
       wt.style.visibility = 'visible';
       const isLeft = wt.dataset.side === 'left';
-      const xPos = isLeft ? -wallXDist : wallXDist;
-      const yPos = isLeft ? -24 : 24;
+      const xPos = isNarrow ? 0 : (isLeft ? -wallXDist : wallXDist);
+      const yPos = isNarrow ? -18 : (isLeft ? -24 : 24);
       const rotY = isLeft ? wallAngle : -wallAngle;
 
       let alpha = 1;
@@ -1159,7 +1250,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     if (Math.abs(camZ - stationZs[1]) < 1700) {
       const rY = now * 0.00038 + smoothNormX * 0.5;
       const rX = 0.22 + smoothNormY * 0.35;
-      const rad = Math.min(180, W * 0.19);
+      const rad = isNarrow ? Math.min(108, W * 0.27) : Math.min(180, W * 0.19);
       for (const chip of orbChips) {
         const rp = rotPt([chip.x * rad, chip.y * rad * 0.85, chip.z * rad], rX, rY, 0);
         const depthNorm = (rp[2] + rad) / (2 * rad);
@@ -1209,8 +1300,8 @@ button{font:inherit;color:inherit;cursor:pointer}
     }
 
     const pOffX = isNarrow ? 0 : 195;
-    const pOffY = isNarrow ? -135 : 4;
-    const pOffZ = isNarrow ? 700 : 520;
+    const pOffY = isNarrow ? (H < 720 ? -150 : -172) : 4;
+    const pOffZ = isNarrow ? 820 : 520;
     const pYaw = rm ? 0 : smoothNormX * 0.16;
     const pPitch = rm ? 0 : smoothNormY * 0.11;
     const streak = clamp(Math.abs(camVel) * 0.25, 0, 110);
