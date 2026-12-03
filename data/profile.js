@@ -1,11 +1,12 @@
 /*
- * Controls: All personal text, bio, facts, roles, skills, and contact links.
+ * Controls: Personal text, skills, links, and the `personality` config block.
  * Safe to edit: Everything inside window.PROFILE.
  */
 
 window.PROFILE = {
   name: 'Soumyadeep Dolui',
   location: 'Kolkata, India',
+  roleLine: '3rd-year B.Tech CSE (AI/ML) · AI systems and Java/Python backends',
   intro: '3rd-year B.Tech CSE (AI/ML) at IEM Kolkata. I build AI systems and the backends that carry them.',
   about: 'I like problems where a model has to work inside a real system: a live transcript, an exam hall with no internet, a muscle signal driving a motor. I train and fine-tune models in PyTorch, then build the Java and Python services that make them usable.',
   facts: [
@@ -18,7 +19,8 @@ window.PROFILE = {
   links: {
     github: 'https://github.com/SoumyadeepXD',
     linkedin: 'https://www.linkedin.com/in/soumyadeepxd',
-    leetcode: 'https://leetcode.com/u/SoumyadeepXD'
+    leetcode: 'https://leetcode.com/u/SoumyadeepXD',
+    huggingface: 'https://huggingface.co/SoumyadeepXD'
   },
   roles: [
     'SDE',
@@ -32,13 +34,11 @@ window.PROFILE = {
     'LangGraph',
     'RAG',
     'Java',
-    'Node.js',
+    'Spring Boot',
     'FastAPI',
     'React',
     'TypeScript',
     'WebSockets',
-    'Whisper',
-    'SQL',
     'ESP32'
   ],
   secondaryMarquee: [
@@ -47,5 +47,28 @@ window.PROFILE = {
     'Fine-tuned models',
     'Real-time pipelines',
     'Embedded ML'
-  ]
+  ],
+  personality: {
+    // TODO(me): Rewrite this 3–4 line "About me" block in your own words
+    aboutMe: [
+      'I build things that have to work outside a notebook — real-time pipelines, services, and tools people actually run.',
+      'Away from the IDE, I tinker with hardware: ESP32 sensor rigs and an e-paper vinyl now-playing display on my desk.',
+      'Based in Kolkata, studying CSE (AI/ML) at IEM and obsessing over systems that stay calm under load.'
+    ],
+    greetings: {
+      morning: 'good morning,',
+      afternoon: 'good afternoon,',
+      evening: 'good evening,',
+      lateNight: 'still up? me too.'
+    },
+    footerClock: {
+      city: 'Kolkata',
+      suffix: 'Made with chai.'
+    },
+    photo: {
+      src: 'assets/photo.jpg',
+      alt: 'Soumyadeep Dolui'
+    },
+    tabHiddenTitle: 'come back, still building…'
+  }
 };

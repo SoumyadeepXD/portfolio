@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#050507">
 <meta name="description" content="Soumyadeep Dolui — 3rd-year B.Tech CSE (AI/ML) student at IEM Kolkata building AI systems and Java/Python backends.">
+<link rel="canonical" href="https://soumyadeepxd.github.io/portfolio/">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://soumyadeepxd.github.io/portfolio/">
 <meta property="og:title" content="Soumyadeep Dolui — AI/ML &amp; Backend Engineer">
 <meta property="og:description" content="Training models in PyTorch and building the Java and Python services that carry them.">
 <meta name="twitter:card" content="summary">
@@ -14,7 +16,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<script src="data/photo-data.js"></script>
+<script src="data/photo-data.js" defer></script>
+<script src="data/profile.js" defer></script>
+<script src="data/projects.js" defer></script>
+<script src="data/stats.js" defer></script>
 <style>
 :root{
   --bg:#050507;
@@ -42,10 +47,10 @@ body{
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer}
 .serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
-:focus-visible{outline:1.5px solid var(--mint);outline-offset:4px;border-radius:8px}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:8px}
 
 /* Scroll height driving smooth Z travel */
-#scroll-track{height:820vh;position:relative;pointer-events:none}
+#scroll-track{height:760vh;position:relative;pointer-events:none}
 
 /* Spatial 3D Viewport */
 #viewport{
@@ -181,6 +186,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   opacity:0;
   visibility:hidden;
 }
+.wall-thought[hidden]{display:none}
 .wall-thought .wt-num{
   display:block;
   font:400 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -220,6 +226,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .station-inner{
   width:100%;
   max-width:1120px;
+  min-width:0;
   margin:0 auto;
   transform-style:preserve-3d;
 }
@@ -231,10 +238,28 @@ button{font:inherit;color:inherit;cursor:pointer}
   font-weight:500;
   letter-spacing:.02em;
   color:var(--mut);
-  margin-bottom:.9rem;
+  margin-bottom:.55rem;
 }
+.hero-col{max-width:600px;width:100%;margin-left:0}
+.hero-id{
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  min-width:0;
+}
+.hero-id>div{min-width:0;flex:1}
+.hero-portrait{
+  width:68px;
+  height:68px;
+  border-radius:50%;
+  object-fit:cover;
+  border:1px solid var(--glass-border);
+  box-shadow:0 10px 28px rgba(0,0,0,.55);
+  flex-shrink:0;
+}
+.hero-portrait[hidden]{display:none}
 .hero-title{
-  font-size:clamp(2.9rem,6.5vw,5.8rem);
+  font-size:clamp(2.55rem,5.4vw,4.7rem);
   line-height:.98;
   letter-spacing:-.035em;
   font-weight:500;
@@ -264,42 +289,111 @@ button{font:inherit;color:inherit;cursor:pointer}
   color:var(--mint);
 }
 .lead{
-  margin-top:1.15rem;
-  max-width:42ch;
+  margin-top:1rem;
+  max-width:46ch;
   color:var(--mut);
-  font-size:clamp(.98rem,1.25vw,1.12rem);
+  font-size:clamp(.96rem,1.2vw,1.08rem);
   line-height:1.6;
 }
+.hero-role-line{
+  color:var(--fg);
+  opacity:.9;
+  margin-top:.95rem;
+}
 
-/* Arrival CTA */
+/* Arrival Actions & Links */
 .hero-actions{
   display:flex;
   align-items:center;
-  gap:1.4rem;
-  margin-top:2rem;
+  flex-wrap:wrap;
+  gap:.75rem;
+  margin-top:1.55rem;
 }
 .cta-pill{
   display:inline-flex;
   align-items:center;
-  gap:.55rem;
-  padding:.82rem 1.55rem;
+  justify-content:center;
+  gap:.5rem;
+  padding:.76rem 1.4rem;
   border-radius:99px;
   background:var(--fg);
   color:#050507;
   font-weight:500;
-  font-size:14.5px;
-  border:0;
-  transition:transform .3s cubic-bezier(.22,1,.36,1),background .25s;
+  font-size:14px;
+  border:1px solid transparent;
+  transition:transform .3s cubic-bezier(.22,1,.36,1),background .25s,border-color .25s,color .25s;
 }
 .cta-pill:hover{transform:translateY(-2px);background:#fff}
+.cta-ghost{
+  background:var(--glass);
+  color:var(--fg);
+  border-color:var(--glass-border);
+  backdrop-filter:saturate(180%) blur(18px);
+  -webkit-backdrop-filter:saturate(180%) blur(18px);
+}
+.cta-ghost:hover{background:rgba(255,255,255,.1);border-color:var(--mint);color:var(--mint)}
+.skip-intro-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:.35rem;
+  padding:.68rem 1.05rem;
+  border-radius:99px;
+  background:transparent;
+  color:var(--mut);
+  border:1px solid var(--hair);
+  font-size:13px;
+  transition:color .25s,border-color .25s,background .25s;
+}
+.skip-intro-btn:hover{color:var(--fg);border-color:var(--glass-border);background:rgba(255,255,255,.04)}
+.hero-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.7rem 1.45rem;
+  margin-top:1.35rem;
+}
+.hero-links a{
+  font-size:13.5px;
+  color:var(--mut);
+  border-bottom:1px solid transparent;
+  padding-bottom:2px;
+  transition:color .25s,border-color .25s;
+}
+.hero-links a:hover{color:var(--fg);border-color:var(--mint)}
 .subtle-cue{font-size:13px;color:var(--mut)}
 
-/* Chamber 1: Craft & 3D Spatial Orbit */
+/* Chamber 1: Craft, About Me & 3D Spatial Orbit */
 .orbit-layout{
   display:grid;
-  grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);
+  grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
   align-items:center;
   gap:2.5rem;
+}
+.about-me{
+  margin-top:1.35rem;
+  padding:.95rem 1.15rem;
+  border-radius:16px;
+  border-left:2px solid var(--mint);
+  background:var(--glass);
+  border-top:1px solid var(--glass-border);
+  border-right:1px solid var(--glass-border);
+  border-bottom:1px solid var(--glass-border);
+  backdrop-filter:saturate(180%) blur(18px);
+  -webkit-backdrop-filter:saturate(180%) blur(18px);
+  max-width:48ch;
+}
+.about-me-label{
+  display:block;
+  font:500 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--mint);
+  margin-bottom:.5rem;
+}
+.about-me-text{
+  font-size:13.5px;
+  line-height:1.58;
+  color:var(--fg);
+  opacity:.88;
 }
 .orbit-scene{
   position:relative;
@@ -326,29 +420,30 @@ button{font:inherit;color:inherit;cursor:pointer}
 }
 .orb-chip:hover{border-color:var(--mint);color:var(--mint)}
 
-/* Chamber 2: Selected Work (7-Card Deck) */
+/* Chamber 2: Selected Work (Card Deck) */
 .deck-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:1.1rem}
 .deck{
   position:relative;
-  height:clamp(290px,45vh,410px);
+  height:clamp(310px,47vh,430px);
   perspective:1300px;
-  --sp:clamp(34px,6.8vw,96px);
-  --rm:4.5deg;
+  --sp:clamp(34px,6.4vw,92px);
+  --rm:4deg;
+  --count:8;
   margin-top:.4rem;
 }
-.deck:hover{--sp:clamp(54px,10.5vw,156px);--rm:2.6deg}
+.deck:hover,.deck:focus-within{--sp:clamp(54px,10vw,148px);--rm:2.3deg}
 .cd{
-  --k:calc(var(--i) - 3);
+  --k:calc(var(--i) - (var(--count, 7) - 1) / 2);
   --tx:calc(var(--k) * var(--sp));
   --rot:calc(var(--k) * var(--rm));
-  --ty:calc(var(--k) * var(--k) * 7px);
-  --w:clamp(146px,15.5vw,212px);
+  --ty:calc(var(--k) * var(--k) * 6px);
+  --w:clamp(166px,16vw,224px);
   position:absolute;
   left:50%;
   bottom:0;
   width:var(--w);
   margin-left:calc(var(--w) / -2);
-  aspect-ratio:5/7;
+  aspect-ratio:5/7.3;
   padding:0;
   border:0;
   background:none;
@@ -359,7 +454,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   transform:translate3d(var(--tx),var(--ty),0) rotate(var(--rot)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--s,1));
   transition:transform .5s cubic-bezier(.22,1,.36,1);
 }
-.cd:hover{--rot:0deg;--s:1.09;--ty:-40px;z-index:20}
+.cd:hover,.cd:focus-visible{--rot:0deg;--s:1.08;--ty:-40px;z-index:20}
 .face{
   position:absolute;
   inset:0;
@@ -373,14 +468,44 @@ button{font:inherit;color:inherit;cursor:pointer}
 }
 .art{
   flex:1;
+  min-height:48px;
   position:relative;
   display:block;
   background:radial-gradient(circle at 30% 28%,hsla(var(--h),68%,60%,.65),hsla(calc(var(--h) + 40),58%,32%,.35) 55%,#0b0c11 100%);
 }
 .art::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 45%,#0b0c11)}
-.info{display:block;padding:.25rem 1rem 1.05rem;position:relative}
-.info h3{font-family:'Instrument Serif',serif;font-weight:400;font-size:1.48rem;line-height:1.05}
-.info p{font-size:12px;line-height:1.38;color:var(--mut);margin-top:.35rem}
+.status-badge{
+  display:inline-block;
+  font:500 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.04em;
+  text-transform:lowercase;
+  padding:.24rem .55rem;
+  border-radius:99px;
+  background:rgba(255,201,138,.14);
+  border:1px solid rgba(255,201,138,.45);
+  color:var(--amb);
+  backdrop-filter:blur(8px);
+}
+.art .status-badge{
+  position:absolute;
+  top:.65rem;
+  right:.65rem;
+  z-index:2;
+}
+.info{display:block;padding:.2rem .9rem .9rem;position:relative}
+.info h3{font-family:'Instrument Serif',serif;font-weight:400;font-size:1.38rem;line-height:1.05}
+.info p.card-tg{font-size:11.5px;line-height:1.35;color:var(--mut);margin-top:.3rem}
+.card-uc{
+  display:block;
+  margin-top:.48rem;
+  padding-top:.42rem;
+  border-top:1px solid rgba(255,255,255,.08);
+  font:400 10.5px/1.38 ui-monospace,SFMono-Regular,Menlo,monospace;
+  color:var(--amb);
+  min-height:3.2em;
+}
+.card-uc-k{color:var(--mut)}
+.card-uc .cr{height:.85em;width:5px}
 .foil{
   position:absolute;
   inset:0;
@@ -392,7 +517,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   background-size:100% 100%,250% 250%;
   background-position:0 0,var(--bx,50%) var(--by,50%);
 }
-.cd:hover .foil,.bigc .foil{opacity:.85}
+.cd:hover .foil,.cd:focus-visible .foil,.bigc .foil{opacity:.85}
 
 /* Chamber 3: Proof (GitHub & LeetCode Frosted Monoliths) */
 .stats-grid{
@@ -403,6 +528,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 }
 .glass-card{
   position:relative;
+  min-width:0;
   border-radius:20px;
   padding:1.4rem 1.5rem;
   background:var(--glass);
@@ -411,17 +537,27 @@ button{font:inherit;color:inherit;cursor:pointer}
   -webkit-backdrop-filter:saturate(180%) blur(24px);
   display:flex;
   flex-direction:column;
-  gap:1rem;
+  gap:.9rem;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 24px 48px -20px rgba(0,0,0,.6);
   transition:transform .4s cubic-bezier(.22,1,.36,1),border-color .3s;
 }
 .glass-card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.24)}
 .stat-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
-.stat-head small{color:var(--mut);font-size:12px;display:block;margin-bottom:.15rem}
+.stat-profile-link{
+  color:var(--mut);
+  font-size:12px;
+  display:inline-flex;
+  align-items:center;
+  gap:.3rem;
+  margin-bottom:.15rem;
+  transition:color .2s;
+}
+.stat-profile-link:hover{color:var(--mint)}
 .stat-head h3{font-size:1.35rem;font-weight:500;letter-spacing:-.02em}
 .stat-meta{font:400 12.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mint)}
 .hm-wrap{overflow-x:auto;padding-bottom:4px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.15) transparent}
-.hm{display:grid;grid-template-rows:repeat(7,10px);grid-auto-flow:column;grid-auto-columns:10px;gap:3px;width:max-content}
+.hm{display:grid;grid-template-rows:repeat(7,10px);grid-auto-flow:column;grid-auto-columns:10px;gap:3px;width:max-content;border-radius:6px}
+.hm:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
 .hm i{display:block;width:10px;height:10px;border-radius:2.5px;background:rgba(255,255,255,.055);transition:transform .15s}
 .hm i:hover{transform:scale(1.35);outline:1px solid rgba(255,255,255,.45)}
 .hm i[data-l="1"]{background:#0e4429}
@@ -429,6 +565,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hm i[data-l="3"]{background:#26a641}
 .hm i[data-l="4"]{background:#39d353}
 .stat-foot{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;font-size:12.5px;color:var(--mut)}
+.stat-updated{font-size:11.5px;color:var(--mut)}
+.stat-empty{font-size:13px;color:var(--mut);padding:.4rem 0}
+.stat-empty a{color:var(--mint);text-decoration:underline;text-underline-offset:3px}
 .lc-split{display:flex;gap:.45rem;flex-wrap:wrap;font:400 11.5px ui-monospace,SFMono-Regular,Menlo,monospace}
 .lc-split em{font-style:normal;border:1px solid var(--hair);border-radius:99px;padding:.12rem .6rem;color:var(--fg)}
 .lc-split .ez{border-color:rgba(57,211,83,.35);color:#39d353}
@@ -442,21 +581,39 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hm-leg i[data-l="4"]{background:#39d353}
 
 /* Chamber 4: Contact */
-.contact-col{max-width:580px}
-.mail{
-  display:inline-block;
+.contact-col{max-width:620px;margin-left:0}
+.contact-actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:.9rem;
   margin-top:1.6rem;
+}
+.mail{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
   border-radius:99px;
-  padding:.92rem 2rem;
-  font-size:clamp(.98rem,1.9vw,1.25rem);
+  padding:.92rem 1.85rem;
+  font-size:clamp(.92rem,1.8vw,1.18rem);
   font-weight:500;
   background:var(--fg);
   color:#050507;
-  border:0;
-  transition:translate .3s cubic-bezier(.22,1,.36,1),background .25s;
+  border:1px solid transparent;
+  max-width:100%;
+  overflow-wrap:anywhere;
+  transition:translate .3s cubic-bezier(.22,1,.36,1),background .25s,color .25s,border-color .25s;
 }
 .mail:hover{background:var(--mint)}
-.soc{display:flex;gap:1rem 1.75rem;margin-top:2.2rem;flex-wrap:wrap}
+.mail-ghost{
+  background:var(--glass);
+  color:var(--fg);
+  border-color:var(--glass-border);
+  backdrop-filter:saturate(180%) blur(18px);
+  -webkit-backdrop-filter:saturate(180%) blur(18px);
+}
+.mail-ghost:hover{background:rgba(255,255,255,.1);border-color:var(--mint);color:var(--mint)}
+.soc{display:flex;gap:1rem 1.75rem;margin-top:2rem;flex-wrap:wrap}
 .soc a{
   font-size:14px;
   color:var(--mut);
@@ -465,7 +622,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   transition:color .25s,border-color .25s;
 }
 .soc a:hover{color:var(--fg);border-color:var(--mint)}
-.foot-note{margin-top:2.5rem;color:var(--mut);font-size:12.5px;display:flex;gap:1.5rem;flex-wrap:wrap}
+.foot-note{margin-top:2.2rem;color:var(--mut);font-size:12.5px;display:flex;gap:1rem 1.5rem;flex-wrap:wrap}
 
 /* Tooltip & Modal */
 #pv{
@@ -495,17 +652,33 @@ button{font:inherit;color:inherit;cursor:pointer}
 #ov{position:fixed;inset:0;z-index:70;display:none;place-items:center;padding:6vw;background:rgba(5,5,7,.84);backdrop-filter:saturate(180%) blur(24px);-webkit-backdrop-filter:saturate(180%) blur(24px)}
 #ov.on{display:grid}
 .wrap{display:grid;grid-template-columns:auto minmax(0,440px);gap:clamp(2rem,6vw,5rem);align-items:center;max-height:100%;overflow:auto;perspective:1200px}
-.bigc{position:relative;width:clamp(220px,24vw,310px);aspect-ratio:5/7;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .4s cubic-bezier(.22,1,.36,1);animation:fi .75s cubic-bezier(.2,1.1,.3,1)}
+.bigc{position:relative;width:clamp(220px,24vw,310px);aspect-ratio:5/7.3;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .4s cubic-bezier(.22,1,.36,1);animation:fi .75s cubic-bezier(.2,1.1,.3,1)}
 @keyframes fi{from{transform:rotateY(-90deg) scale(.7);opacity:0}}
 .pn{animation:up .65s .12s both cubic-bezier(.22,1,.36,1)}
 @keyframes up{from{opacity:0;translate:0 20px}}
-.pn h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(2.2rem,4.5vw,3.4rem);margin-bottom:.35rem}
-.pn .tg{color:var(--mut);margin-bottom:1.4rem}
-.uc{border-left:1.5px solid var(--mint);padding-left:1rem;margin-bottom:1.2rem;color:var(--amb);font:400 13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;min-height:4em}
-.pn p.ds{margin-bottom:1.2rem;opacity:.9;line-height:1.6}
-.tags{list-style:none;display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.5rem}
+.pn-head{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:.35rem}
+.pn h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(2.2rem,4.5vw,3.4rem);line-height:1.05}
+.pn .tg{color:var(--mut);margin-bottom:1.2rem}
+.uc{border-left:1.5px solid var(--mint);padding-left:1rem;margin-bottom:1.1rem;color:var(--amb);font:400 13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;min-height:3.6em}
+.uc small{display:block;color:var(--mut);font-size:11px;margin-bottom:.2rem}
+.pn p.ds{margin-bottom:1rem;opacity:.9;line-height:1.6}
+.metric{
+  display:inline-flex;
+  align-items:center;
+  gap:.45rem;
+  margin-bottom:1.15rem;
+  padding:.35rem .85rem;
+  border-radius:99px;
+  background:rgba(109,240,200,.1);
+  border:1px solid rgba(109,240,200,.32);
+  color:var(--mint);
+  font:400 12.5px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.4rem}
 .tags li{border:1px solid var(--hair);border-radius:99px;padding:.15rem .8rem;font-size:12.5px;color:var(--mut)}
+.pn-links{display:flex;gap:.8rem;flex-wrap:wrap}
 .pn a.lk{display:inline-block;background:var(--fg);color:#050507;padding:.6rem 1.4rem;border-radius:99px;font-weight:500;font-size:14px}
+.pn a.lk-demo{background:transparent;color:var(--mint);border:1px solid var(--mint)}
 .x{position:absolute;right:5vw;top:4vh;background:var(--glass);border:1px solid var(--glass-border);border-radius:50%;width:40px;height:40px;font-size:18px;backdrop-filter:blur(14px)}
 
 /* Dedicated Mobile View (<= 880px) — Desktop (> 880px) remains untouched */
@@ -529,21 +702,29 @@ button{font:inherit;color:inherit;cursor:pointer}
     padding:4.2rem 5vw 5.6rem;
     align-items:flex-end;
     overflow-y:auto;
+    overflow-x:hidden;
     -webkit-overflow-scrolling:touch;
   }
   .station[data-idx="1"],
   .station[data-idx="2"],
   .station[data-idx="3"]{align-items:center}
-  .hero-title{font-size:clamp(2.15rem,9vw,3rem);max-width:100%}
+  .hero-id{gap:.75rem}
+  .hero-portrait{width:50px;height:50px}
+  .hero-title{font-size:clamp(1.72rem,7.5vw,2.65rem);max-width:100%}
   .sec-title{font-size:clamp(1.85rem,7.8vw,2.6rem)}
-  .lead{font-size:14.5px;margin-top:.75rem;line-height:1.52}
-  .eyebrow{font-size:11.5px;margin-bottom:.6rem}
-  .hero-actions{margin-top:1.25rem}
-  .cta-pill{padding:.72rem 1.3rem;font-size:13.5px}
+  .lead{font-size:14px;margin-top:.7rem;line-height:1.5}
+  .eyebrow{font-size:11.5px;margin-bottom:.45rem}
+  .hero-actions{margin-top:1.1rem;gap:.55rem}
+  .cta-pill{padding:.64rem 1.08rem;font-size:13px}
+  .skip-intro-btn{padding:.58rem .85rem;font-size:12.5px}
+  .hero-links{margin-top:1rem;gap:.55rem 1.1rem}
+  .hero-links a{font-size:13px}
   .wall-thought{width:min(330px,86vw);padding:1.2rem 1.3rem}
   .wall-thought blockquote{font-size:1.45rem}
-  .orbit-layout{grid-template-columns:1fr;gap:1.2rem}
-  .orbit-scene{height:220px}
+  .orbit-layout{grid-template-columns:1fr;gap:1.1rem}
+  .about-me{margin-top:.9rem;padding:.8rem 1rem}
+  .about-me-text{font-size:12.8px}
+  .orbit-scene{height:190px}
   .orb-chip{padding:.4rem .82rem;font-size:12.5px}
   .deck-head{margin-bottom:.65rem}
   .deck{
@@ -564,8 +745,8 @@ button{font:inherit;color:inherit;cursor:pointer}
     left:auto;
     bottom:auto;
     margin-left:0;
-    flex:0 0 198px;
-    width:198px;
+    flex:0 0 216px;
+    width:216px;
     transform:none!important;
     scroll-snap-align:center;
   }
@@ -573,15 +754,21 @@ button{font:inherit;color:inherit;cursor:pointer}
   .glass-card{padding:1.05rem 1.15rem;gap:.75rem;border-radius:16px}
   .hm{grid-template-rows:repeat(7,8px);grid-auto-columns:8px;gap:2.5px}
   .hm i{width:8px;height:8px;border-radius:2px}
-  .mail{margin-top:1.15rem;padding:.8rem 1.4rem;font-size:14px}
+  .contact-actions{margin-top:1.15rem;gap:.65rem}
+  .mail{padding:.78rem 1.3rem;font-size:13.5px}
   .soc{gap:.7rem 1.25rem;margin-top:1.35rem}
   .foot-note{margin-top:1.25rem;font-size:12px}
   .wrap{grid-template-columns:1fr;justify-items:center;gap:1.5rem}
-  .bigc{width:175px}
+  .bigc{width:190px}
   #pv{display:none!important}
+}
+@media(max-width:420px){
+  .hud-nav{gap:.65rem;padding:.46rem .88rem}
+  .nav-btn{font-size:11.5px}
 }
 @media(prefers-reduced-motion:reduce){
   *,::before,::after{animation:none!important;transition:none!important}
+  .cr{display:none}
 }
 </style>
 </head>
@@ -595,73 +782,72 @@ button{font:inherit;color:inherit;cursor:pointer}
     <a href="#top" class="brand" id="brand-jump"><i></i><span>Soumyadeep Dolui</span></a>
     <span class="mob-step" id="mob-step">01 / 05</span>
     <nav class="hud-nav" aria-label="Primary">
-      <button class="nav-btn on" data-go="0">Arrival</button>
-      <button class="nav-btn" data-go="1">Craft</button>
-      <button class="nav-btn" data-go="2">Work</button>
-      <button class="nav-btn" data-go="3">Proof</button>
-      <button class="nav-btn" data-go="4">Contact</button>
+      <button type="button" class="nav-btn on" data-go="0">Arrival</button>
+      <button type="button" class="nav-btn" data-go="1">Craft</button>
+      <button type="button" class="nav-btn" data-go="2">Work</button>
+      <button type="button" class="nav-btn" data-go="3">Proof</button>
+      <button type="button" class="nav-btn" data-go="4">Contact</button>
     </nav>
   </header>
 
   <aside id="z-hud" aria-label="Depth navigation"></aside>
 
   <main id="tunnel-stage">
-    <!-- Philosophical Story Inscriptions mounted directly on the left & right tunnel walls -->
-    <aside class="wall-thought" data-z="750" data-side="left" aria-hidden="true">
-      <span class="wt-num">I · ON NOISE</span>
-      <blockquote>You spend years mistaking speed for direction.</blockquote>
-      <p>Then one quiet night, something you built answers back — and silence feels different forever.</p>
-    </aside>
-
-    <aside class="wall-thought" data-z="1500" data-side="right" aria-hidden="true">
-      <span class="wt-num">II · ON DEPTH</span>
+    <!-- Optional 3-quote intro mounted along the tunnel between Arrival and Craft -->
+    <aside class="wall-thought" data-z="800" data-side="left">
+      <span class="wt-num">I · ON DEPTH</span>
       <blockquote>Depth isn’t how fast you move through a problem.</blockquote>
       <p>It is staying with a question long after everyone else closed the tab.</p>
     </aside>
 
-    <aside class="wall-thought" data-z="2950" data-side="left" aria-hidden="true">
-      <span class="wt-num">III · ON SYSTEMS</span>
+    <aside class="wall-thought" data-z="1450" data-side="right">
+      <span class="wt-num">II · ON SYSTEMS</span>
       <blockquote>Every system mirrors how clearly you see the world.</blockquote>
       <p>A machine never pretends. When it breaks, it is simply asking you to understand deeper.</p>
     </aside>
 
-    <aside class="wall-thought" data-z="3700" data-side="right" aria-hidden="true">
-      <span class="wt-num">IV · ON CARE</span>
-      <blockquote>To build for another person is to respect their time.</blockquote>
-      <p>Hide the complexity. Leave only the clarity, the calm, and the thing that works.</p>
-    </aside>
-
-    <aside class="wall-thought" data-z="5150" data-side="left" aria-hidden="true">
-      <span class="wt-num">V · ON PATIENCE</span>
-      <blockquote>Nothing meaningful arrives all at once.</blockquote>
-      <p>It is small, unglamorous honesty compounded in the dark until the pattern holds.</p>
-    </aside>
-
-    <aside class="wall-thought" data-z="5900" data-side="right" aria-hidden="true">
-      <span class="wt-num">VI · ON BECOMING</span>
+    <aside class="wall-thought" data-z="2100" data-side="left">
+      <span class="wt-num">III · ON BECOMING</span>
       <blockquote>We are only ever unfinished drafts.</blockquote>
       <p>Learning to leave the world slightly sharper, kinder, and more alive than we found it.</p>
     </aside>
 
     <!-- Chamber 0: Arrival (Z = 0) -->
     <section class="station active" data-idx="0" data-z="0" data-name="Arrival">
-      <div class="station-inner" style="max-width:580px;margin-left:0">
-        <span class="eyebrow"><span id="hi"></span> · IEM Kolkata</span>
-        <h1 class="hero-title">Building intelligence that <span class="serif-accent">belongs</span> in the real world.</h1>
-        <p class="lead">Soumyadeep Dolui — 3rd-year B.Tech CSE (AI/ML). Training models in PyTorch and building the Java and Python services that carry them.</p>
+      <div class="station-inner hero-col">
+        <div class="hero-id">
+          <img class="hero-portrait" id="hero-portrait" src="assets/photo.jpg" alt="Soumyadeep Dolui" width="68" height="68" onerror="this.hidden=true">
+          <div>
+            <span class="eyebrow"><span id="hi"></span> · IEM Kolkata</span>
+            <h1 class="hero-title" id="hero-name">Soumyadeep <span class="serif-accent">Dolui</span>.</h1>
+          </div>
+        </div>
+        <p class="lead hero-role-line" id="hero-role">3rd-year B.Tech CSE (AI/ML) · AI systems and Java/Python backends</p>
         <div class="hero-actions">
-          <button class="cta-pill" id="enter-tunnel">Enter the tunnel ↓</button>
+          <button type="button" class="cta-pill" id="view-projects">View projects ↓</button>
+          <a class="cta-pill cta-ghost" id="hero-resume" href="assets/resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+          <button type="button" class="skip-intro-btn" id="skip-intro">Skip intro →</button>
+        </div>
+        <div class="hero-links" id="hero-links" aria-label="Profile links">
+          <a href="https://github.com/SoumyadeepXD" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/soumyadeepxd" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://leetcode.com/u/SoumyadeepXD" target="_blank" rel="noopener">LeetCode</a>
+          <a href="mailto:soumyadeep.dolui2312@gmail.com">Email</a>
         </div>
       </div>
     </section>
 
-    <!-- Chamber 1: Craft & 3D Orbit (Z = 2200) -->
-    <section class="station" data-idx="1" data-z="2200" data-name="Craft">
+    <!-- Chamber 1: Craft & 3D Orbit -->
+    <section class="station" data-idx="1" data-z="2400" data-name="Craft">
       <div class="station-inner orbit-layout">
         <div>
           <span class="eyebrow">01 · the craft</span>
           <h2 class="sec-title">Thought turned into <span class="serif-accent">architecture</span>.</h2>
           <p class="lead">Between the mathematics of PyTorch and the discipline of Java, Spring Boot, FastAPI, and ESP32 — turning fragile ideas into systems that endure.</p>
+          <div class="about-me" id="about-me">
+            <span class="about-me-label">About me</span>
+            <p class="about-me-text" id="about-me-text"></p>
+          </div>
         </div>
         <div class="orbit-scene" aria-label="3D orbiting skills">
           <div class="orbit-ring" id="orbit-ring"></div>
@@ -669,62 +855,76 @@ button{font:inherit;color:inherit;cursor:pointer}
       </div>
     </section>
 
-    <!-- Chamber 2: Selected Work (Z = 4400) -->
-    <section class="station" data-idx="2" data-z="4400" data-name="Work">
+    <!-- Chamber 2: Selected Work -->
+    <section class="station" data-idx="2" data-z="4200" data-name="Work">
       <div class="station-inner">
         <div class="deck-head">
           <div>
             <span class="eyebrow">02 · selected work</span>
-            <h2 class="sec-title">Seven builds, <span class="serif-accent">shipped</span>.</h2>
+            <h2 class="sec-title" id="work-heading">Builds, <span class="serif-accent">shipped</span>.</h2>
           </div>
-          <span class="subtle-cue">Click any card to inspect</span>
+          <span class="subtle-cue">Hover or focus to preview · click to inspect</span>
         </div>
         <div class="deck" id="deck"></div>
       </div>
     </section>
 
-    <!-- Chamber 3: Proof (Z = 6600) -->
-    <section class="station" data-idx="3" data-z="6600" data-name="Proof">
+    <!-- Chamber 3: Proof (GitHub & LeetCode) -->
+    <section class="station" data-idx="3" data-z="6000" data-name="Proof">
       <div class="station-inner">
         <span class="eyebrow">03 · proof of work</span>
-        <h2 class="sec-title" style="margin-bottom:1.6rem">Quiet consistency, <span class="serif-accent">measured</span>.</h2>
+        <h2 class="sec-title" style="margin-bottom:1.4rem">Quiet consistency, <span class="serif-accent">measured</span>.</h2>
         <div class="stats-grid">
-          <a class="glass-card" href="https://github.com/SoumyadeepXD" target="_blank" rel="noopener">
+          <article class="glass-card" id="gh-card">
             <div class="stat-head">
-              <div><small>GitHub · @SoumyadeepXD</small><h3>Contributions</h3></div>
-              <span class="stat-meta" id="gh-total">Loading…</span>
+              <div>
+                <a class="stat-profile-link" href="https://github.com/SoumyadeepXD" target="_blank" rel="noopener">GitHub · @SoumyadeepXD ↗</a>
+                <h3>Contributions</h3>
+              </div>
+              <span class="stat-meta" id="gh-total"></span>
             </div>
-            <div class="hm-wrap"><div class="hm" id="gh-hm" aria-label="GitHub contribution graph"></div></div>
+            <div class="hm-wrap"><div class="hm" id="gh-hm" tabindex="0" role="img" aria-label="GitHub contribution graph"></div></div>
+            <div class="stat-empty" id="gh-empty" hidden>Stats unavailable, see <a href="https://github.com/SoumyadeepXD" target="_blank" rel="noopener">GitHub profile ↗</a></div>
             <div class="stat-foot">
               <span id="gh-repos">Public repos</span>
-              <span class="hm-leg">Less <i data-l="0"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i> More</span>
+              <span class="hm-leg" aria-hidden="true">Less <i data-l="0"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i> More</span>
             </div>
-          </a>
-          <a class="glass-card" href="https://leetcode.com/u/SoumyadeepXD" target="_blank" rel="noopener">
+            <span class="stat-updated" id="gh-updated"></span>
+          </article>
+
+          <article class="glass-card" id="lc-card">
             <div class="stat-head">
-              <div><small>LeetCode · @SoumyadeepXD</small><h3>Submissions</h3></div>
-              <span class="stat-meta" id="lc-total">Loading…</span>
+              <div>
+                <a class="stat-profile-link" href="https://leetcode.com/u/SoumyadeepXD" target="_blank" rel="noopener">LeetCode · @SoumyadeepXD ↗</a>
+                <h3>Submissions</h3>
+              </div>
+              <span class="stat-meta" id="lc-total"></span>
             </div>
-            <div class="hm-wrap"><div class="hm" id="lc-hm" aria-label="LeetCode submission graph"></div></div>
+            <div class="hm-wrap"><div class="hm" id="lc-hm" tabindex="0" role="img" aria-label="LeetCode submission graph"></div></div>
+            <div class="stat-empty" id="lc-empty" hidden>Stats unavailable, see <a href="https://leetcode.com/u/SoumyadeepXD" target="_blank" rel="noopener">LeetCode profile ↗</a></div>
             <div class="stat-foot">
               <div class="lc-split" id="lc-split"><em class="ez">Easy –</em><em class="md">Med –</em><em class="hd">Hard –</em></div>
-              <span class="hm-leg">Less <i data-l="0"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i> More</span>
+              <span class="hm-leg" aria-hidden="true">Less <i data-l="0"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i> More</span>
             </div>
-          </a>
+            <span class="stat-updated" id="lc-updated"></span>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Chamber 4: Contact & Horizon (Z = 8800) -->
-    <section class="station" data-idx="4" data-z="8800" data-name="Contact">
-      <div class="station-inner contact-col" style="margin-left:0">
+    <!-- Chamber 4: Contact & Horizon -->
+    <section class="station" data-idx="4" data-z="7800" data-name="Contact">
+      <div class="station-inner contact-col">
         <span class="eyebrow">04 · horizon · graduating June 2028</span>
-        <h2 class="sec-title" style="font-size:clamp(2.6rem,6.4vw,5.4rem)">Let’s build something <span class="serif-accent">worth keeping</span>.</h2>
+        <h2 class="sec-title" style="font-size:clamp(2.4rem,5.8vw,4.9rem)">Let’s build something <span class="serif-accent">worth keeping</span>.</h2>
         <p class="lead">Open to SDE &amp; AI/ML engineer roles where research depth meets clean, reliable infrastructure.</p>
-        <button class="mail" id="mail">soumyadeep.dolui2312@gmail.com</button>
+        <div class="contact-actions">
+          <button type="button" class="mail" id="mail">soumyadeep.dolui2312@gmail.com</button>
+          <a class="mail mail-ghost" id="contact-resume" href="assets/resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+        </div>
         <div class="soc">
           <a href="https://github.com/SoumyadeepXD" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://linkedin.com/in/soumyadeepxd" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://www.linkedin.com/in/soumyadeepxd" target="_blank" rel="noopener">LinkedIn</a>
           <a href="https://leetcode.com/u/SoumyadeepXD" target="_blank" rel="noopener">LeetCode</a>
           <a href="https://huggingface.co/SoumyadeepXD" target="_blank" rel="noopener">HuggingFace</a>
           <a href="mailto:soumyadeep.dolui2312@gmail.com">Email</a>
@@ -738,11 +938,11 @@ button{font:inherit;color:inherit;cursor:pointer}
   </main>
 </div>
 
-<div id="pv"><small>use case</small><span id="pty"></span><i class="cr"></i></div>
-<div id="ov" role="dialog" aria-modal="true" aria-label="Project details"><button class="x" id="cl" aria-label="Close">×</button><div class="wrap"><div class="bigc" id="big"></div><div class="pn" id="pn"></div></div></div>
+<div id="pv" aria-hidden="true"><small>use case</small><span id="pty"></span><i class="cr"></i></div>
+<div id="ov" role="dialog" aria-modal="true" aria-label="Project details"><button type="button" class="x" id="cl" aria-label="Close">×</button><div class="wrap"><div class="bigc" id="big"></div><div class="pn" id="pn"></div></div></div>
 
 <script>
-(() => {
+document.addEventListener('DOMContentLoaded', () => {
   'use strict';
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -751,34 +951,99 @@ button{font:inherit;color:inherit;cursor:pointer}
   const lerp = (a, b, t) => a + (b - a) * t;
   const easeInOutCubic = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const rm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const esc = str => String(str || '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+
+  const PROFILE = window.PROFILE || {};
+  const PERSONALITY = PROFILE.personality || {};
+  const PROJECTS = Array.isArray(window.PROJECTS) ? window.PROJECTS : [];
+  const SK = Array.isArray(PROFILE.skills) && PROFILE.skills.length
+    ? PROFILE.skills
+    : ['PyTorch', 'HuggingFace', 'LoRA', 'LangGraph', 'RAG', 'Java', 'Spring Boot', 'FastAPI', 'React', 'TypeScript', 'WebSockets', 'ESP32'];
 
   // =========================================================================
-  // 1. REAL PROJECTS & SKILLS
+  // 1. PERSONALITY, GREETING, PHOTO, CLOCK & TAB TITLE
   // =========================================================================
-  const REPO = 'https://github.com/SoumyadeepXD';
-  const P = [
-    {n:'Aegis Shield',t:'Self-hosted LAN coding exam platform',h:230,d:'A secure, self-hosted LAN coding examination platform built with a Spring Boot 3 backend, JavaFX 21 lockdown kiosk client, WebSocket STOMP brokers, and an isolated Docker judging engine.',g:['Spring Boot 3','JavaFX 21','Docker','WebSockets'],u:'A college lab runs a proctored coding exam on its own network, with isolated Docker judging and no internet.',r:'https://github.com/SoumyadeepXD/examplatform'},
-    {n:'VAPA',t:'Vision-assisted prosthetic arm',h:170,d:'Multi-modal transradial robotic prosthetic combining two-site surface EMG, closed-loop force feedback, and RGB-D computer vision on NVIDIA Jetson Orin Nano and ESP32.',g:['Jetson Orin','ESP32','EMG','Computer Vision'],u:'Vision suggests the grip and aperture, while your muscle signal stays in full control of closing the hand.',r:'https://github.com/SoumyadeepXD/prosthetic'},
-    {n:'Vyapar Gate',t:'Local-AI agentic commerce gateway',h:35,d:'A bounded, auditable multi-agent system that lets autonomous AI buyers discover merchant catalogs and request Razorpay purchases under deterministic spending rules, with zero external AI APIs.',g:['TypeScript','Local AI','Multi-Agent','Razorpay'],u:'An AI buyer reasons over a merchant catalog locally while deterministic code gates every rupee.',r:'https://github.com/SoumyadeepXD/VYAPAR_GATE'},
-    {n:'SentixAI',t:'Explainable sentiment & emotion analysis',h:320,d:'End-to-end Explainable AI platform pairing BiLSTM + Attention and TextCNN models in PyTorch with Additive Attention, LIME, and Kernel SHAP explanations over FastAPI and Streamlit.',g:['PyTorch','FastAPI','BiLSTM','LIME / SHAP'],u:'Paste text and inspect which exact words pushed the model toward each emotion.',r:'https://github.com/SoumyadeepXD/SentixAIsharable',l:'https://senxtixai.streamlit.app/'},
-    {n:'TableQR',t:'Multi-restaurant QR ordering & GST billing',h:265,d:'Dine-in ordering and billing SaaS for Indian cafes and restaurants built with Next.js, TypeScript, and Supabase Realtime—featuring zero-login UPI ordering, live kitchen tickets, and sequential GST invoicing.',g:['Next.js','TypeScript','Supabase','Realtime'],u:'Scan a table QR, order with zero login, and send live tickets straight to the kitchen.',r:'https://github.com/SoumyadeepXD/TableQR'},
-    {n:'SentryPi',t:'Autonomous AI surveillance on Raspberry Pi',h:195,d:'Real-time surveillance monitor for Raspberry Pi powered by OpenCV and deep face-recognition embeddings, with a dark-glass web dashboard and instant Telegram intruder photo alerts.',g:['Python','OpenCV','Raspberry Pi','Telegram API'],u:'An unrecognized face on your webcam triggers an instant Telegram snapshot alert.',r:'https://github.com/SoumyadeepXD/securityrpi'},
-    {n:'MEDIBOT',t:'Symptom triage & first-aid assistant',h:145,d:'NLP symptom-to-guidance and first-aid assistant using TF-IDF and Multinomial Naive Bayes with a red-flag safety layer, confidence scores, and downloadable PDF session reports.',g:['Python','scikit-learn','NLP','Streamlit'],u:'Describe symptoms in plain English, screen out urgent red flags, and export a PDF summary.',r:'https://github.com/SoumyadeepXD/medibotNXT.ai'}
-  ];
-  const SK = ['PyTorch','HuggingFace','LoRA','LangGraph','RAG','Java','Spring Boot','FastAPI','React','TypeScript','WebSockets','ESP32'];
+  if (PROFILE.roleLine && $('#hero-role')) $('#hero-role').textContent = PROFILE.roleLine;
+  if (PROFILE.resumeUrl) {
+    if ($('#hero-resume')) $('#hero-resume').href = PROFILE.resumeUrl;
+    if ($('#contact-resume')) $('#contact-resume').href = PROFILE.resumeUrl;
+  }
+
+  const photoEl = $('#hero-portrait');
+  if (photoEl && PERSONALITY.photo) {
+    if (PERSONALITY.photo.src) photoEl.src = PERSONALITY.photo.src;
+    if (PERSONALITY.photo.alt) photoEl.alt = PERSONALITY.photo.alt;
+  }
+
+  const aboutMeText = $('#about-me-text');
+  if (aboutMeText) {
+    const lines = Array.isArray(PERSONALITY.aboutMe)
+      ? PERSONALITY.aboutMe
+      : [PERSONALITY.aboutMe || ''];
+    aboutMeText.textContent = lines.filter(Boolean).join(' ');
+  }
+
+  const greetings = PERSONALITY.greetings || {
+    morning: 'good morning,',
+    afternoon: 'good afternoon,',
+    evening: 'good evening,',
+    lateNight: 'still up? me too.'
+  };
+  const hr = new Date().getHours();
+  $('#hi').textContent = hr < 5 || hr >= 23
+    ? greetings.lateNight
+    : hr < 12
+      ? greetings.morning
+      : hr < 17
+        ? (greetings.afternoon || greetings.evening)
+        : greetings.evening;
+
+  const ck = $('#ck');
+  const clockCfg = PERSONALITY.footerClock || { city: 'Kolkata', suffix: 'Made with chai.' };
+  const clockFmt = new Intl.DateTimeFormat('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true
+  });
+  function clk() {
+    if (!ck) return;
+    const t = clockFmt.format(new Date()).toLowerCase();
+    ck.textContent = `${clockCfg.city}, ${t}. ${clockCfg.suffix}`;
+  }
+  clk();
+  setInterval(clk, 20000);
+
+  const baseTitle = document.title;
+  const hiddenTitle = PERSONALITY.tabHiddenTitle || 'come back, still building…';
+  document.addEventListener('visibilitychange', () => {
+    document.title = document.hidden ? hiddenTitle : baseTitle;
+  });
 
   // =========================================================================
-  // 2. TUNNEL NAVIGATION & CHAMBERS
+  // 2. TUNNEL NAVIGATION, OPTIONAL 3-QUOTE INTRO & SKIP INTRO
   // =========================================================================
+  const SKIP_KEY = 'portfolio_skip_intro_v1';
+  const Z_WITH_INTRO = [0, 2750, 4550, 6350, 8150];
+  const Z_NO_INTRO = [0, 1400, 2800, 4200, 5600];
+
+  let introSkipped = rm;
+  if (!introSkipped) {
+    try { introSkipped = localStorage.getItem(SKIP_KEY) === '1'; } catch {}
+  }
+
+  const scrollTrack = $('#scroll-track');
   const stations = $$('.station');
   const wallThoughts = $$('.wall-thought');
-  const stationZs = stations.map(st => Number(st.dataset.z || 0));
-  const MAX_Z = stationZs[stationZs.length - 1];
   const navBtns = $$('.nav-btn');
   const zHud = $('#z-hud');
 
+  let stationZs = [...(introSkipped ? Z_NO_INTRO : Z_WITH_INTRO)];
+  let MAX_Z = stationZs[stationZs.length - 1];
+
   stations.forEach((st, idx) => {
     const b = document.createElement('button');
+    b.type = 'button';
     b.className = 'z-dot' + (idx === 0 ? ' on' : '');
     b.innerHTML = `<span>${st.dataset.name}</span><i></i>`;
     b.setAttribute('aria-label', `Jump to ${st.dataset.name}`);
@@ -787,23 +1052,51 @@ button{font:inherit;color:inherit;cursor:pointer}
   });
   const zDots = $$('.z-dot');
 
+  let targetCamZ = 0, camZ = 0, camVel = 0, activeIdx = 0;
+  let isProgrammaticJump = false;
+  let jumpLockTimer = null;
+
+  function applyIntroMode() {
+    stationZs = [...(introSkipped ? Z_NO_INTRO : Z_WITH_INTRO)];
+    MAX_Z = stationZs[stationZs.length - 1];
+    stations.forEach((st, i) => { st.dataset.z = String(stationZs[i]); });
+    wallThoughts.forEach(wt => {
+      wt.hidden = introSkipped;
+      wt.setAttribute('aria-hidden', introSkipped ? 'true' : 'false');
+    });
+    if (scrollTrack) {
+      scrollTrack.style.height = introSkipped ? '540vh' : '760vh';
+    }
+  }
+  applyIntroMode();
+
   function jumpToStation(idx) {
+    isProgrammaticJump = true;
+    clearTimeout(jumpLockTimer);
+    jumpLockTimer = setTimeout(() => { isProgrammaticJump = false; }, 900);
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
     const targetScroll = (stationZs[clamp(idx, 0, stations.length - 1)] / MAX_Z) * maxScroll;
     window.scrollTo({ top: targetScroll, behavior: rm ? 'auto' : 'smooth' });
   }
 
+  function skipIntro(jumpToCraft = true) {
+    introSkipped = true;
+    try { localStorage.setItem(SKIP_KEY, '1'); } catch {}
+    applyIntroMode();
+    if (jumpToCraft) jumpToStation(1);
+  }
+
   navBtns.forEach(b => b.addEventListener('click', () => jumpToStation(+b.dataset.go)));
   $('#brand-jump').addEventListener('click', e => { e.preventDefault(); jumpToStation(0); });
-  $('#enter-tunnel').addEventListener('click', () => {
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    window.scrollTo({ top: (780 / MAX_Z) * maxScroll, behavior: rm ? 'auto' : 'smooth' });
-  });
+  $('#view-projects').addEventListener('click', () => jumpToStation(2));
+  $('#skip-intro').addEventListener('click', () => skipIntro(true));
 
-  let targetCamZ = 0, camZ = 0, camVel = 0, activeIdx = 0;
   function updateTargetZ() {
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
     targetCamZ = clamp(scrollY / maxScroll, 0, 1) * MAX_Z;
+    if (!introSkipped && !isProgrammaticJump && innerWidth <= 880 && scrollY > 110 && targetCamZ < stationZs[1] - 200) {
+      skipIntro(true);
+    }
   }
   addEventListener('scroll', updateTargetZ, { passive: true });
   updateTargetZ();
@@ -882,7 +1175,6 @@ button{font:inherit;color:inherit;cursor:pointer}
     off.height = rows;
     const octx = off.getContext('2d', { willReadFrequently: true });
 
-    // Contain-fit so shoulders, hand, watch, and hair never clip
     const ir = img.width / img.height;
     const gr = cols / rows;
     let dx = 0, dy = 0, dw = cols, dh = rows;
@@ -1013,12 +1305,40 @@ button{font:inherit;color:inherit;cursor:pointer}
   });
 
   // =========================================================================
-  // 5. 7-CARD 3D PROJECT DECK & FROSTED MODAL
+  // 5. PROJECT DECK, USE-CASE TYPING & FROSTED MODAL
   // =========================================================================
-  const face = p => `<span class="face"><span class="art"></span><span class="info"><h3>${p.n}</h3><p>${p.t}</p></span><span class="foil"></span></span>`;
-  function type(el, s) { clearInterval(el._t); el.textContent = ''; let i = 0; el._t = setInterval(() => { el.textContent = s.slice(0, ++i); if (i >= s.length) clearInterval(el._t); }, 22); }
+  const workHeading = $('#work-heading');
+  const shippedCount = PROJECTS.filter(p => p.status === 'shipped').length;
+  if (workHeading) {
+    workHeading.innerHTML = `${shippedCount} ${shippedCount === 1 ? 'build' : 'builds'}, <span class="serif-accent">shipped</span>.`;
+  }
+
+  const face = p => {
+    const badge = p.status === 'in progress' ? '<span class="status-badge">in progress</span>' : '';
+    const initialUc = rm ? esc(p.useCase) : '';
+    return `<span class="face"><span class="art">${badge}</span><span class="info"><h3>${esc(p.name)}</h3><p class="card-tg">${esc(p.tagline)}</p><span class="card-uc"><span class="card-uc-k">Use case:</span> <span class="card-uc-v">${initialUc}</span><i class="cr" aria-hidden="true"></i></span></span><span class="foil"></span></span>`;
+  };
+
+  function typeText(el, str, ms = 24) {
+    if (!el) return;
+    clearInterval(el._t);
+    const text = String(str || '');
+    if (rm) {
+      el.textContent = text;
+      return;
+    }
+    el.textContent = '';
+    let i = 0;
+    el._t = setInterval(() => {
+      i += 1;
+      el.textContent = text.slice(0, i);
+      if (i >= text.length) clearInterval(el._t);
+    }, ms);
+  }
+
   function tilt(el) {
     el.addEventListener('pointermove', e => {
+      if (rm) return;
       const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, S = el.style;
       S.setProperty('--rx', ((0.5 - y) * 20).toFixed(1) + 'deg');
       S.setProperty('--ry', ((x - 0.5) * 24).toFixed(1) + 'deg');
@@ -1031,22 +1351,43 @@ button{font:inherit;color:inherit;cursor:pointer}
   }
 
   const deck = $('#deck'), pv = $('#pv'), pty = $('#pty');
+  if (deck) deck.style.setProperty('--count', String(Math.max(1, PROJECTS.length)));
   let tx = 0, ty = 0, px = 0, py = 0;
-  P.forEach((p, i) => {
+
+  PROJECTS.forEach((p, i) => {
     const b = document.createElement('button');
+    b.type = 'button';
     b.className = 'cd';
-    b.style.cssText = `--i:${i};--h:${p.h}`;
-    b.setAttribute('aria-label', p.n);
+    b.style.cssText = `--i:${i};--h:${p.hue || 210}`;
+    b.setAttribute('aria-label', `${p.name} — ${p.tagline}`);
     b.innerHTML = face(p);
     deck.appendChild(b);
     tilt(b);
-    b.addEventListener('pointerenter', e => {
-      px = tx = Math.min(e.clientX + 26, innerWidth - 310);
-      py = ty = Math.min(e.clientY + 20, innerHeight - 110);
-      pv.classList.add('on');
-      type(pty, p.u);
-    });
-    b.addEventListener('pointerleave', () => { pv.classList.remove('on'); clearInterval(pty._t); });
+
+    const cardUcEl = $('.card-uc-v', b);
+
+    const triggerUseCase = e => {
+      typeText(cardUcEl, p.useCase, 24);
+      if (e && e.type === 'pointerenter' && !rm) {
+        px = tx = Math.min(e.clientX + 26, innerWidth - 310);
+        py = ty = Math.min(e.clientY + 20, innerHeight - 110);
+        pv.classList.add('on');
+        typeText(pty, p.useCase, 24);
+      }
+    };
+
+    const stopUseCase = () => {
+      pv.classList.remove('on');
+      clearInterval(pty._t);
+      if (!rm && document.activeElement !== b && cardUcEl) {
+        clearInterval(cardUcEl._t);
+      }
+    };
+
+    b.addEventListener('pointerenter', triggerUseCase);
+    b.addEventListener('focus', triggerUseCase);
+    b.addEventListener('pointerleave', stopUseCase);
+    b.addEventListener('blur', stopUseCase);
     b.addEventListener('click', () => openP(p));
   });
 
@@ -1055,111 +1396,194 @@ button{font:inherit;color:inherit;cursor:pointer}
   function openP(p) {
     lastFocus = document.activeElement;
     pv.classList.remove('on');
-    big.style.setProperty('--h', p.h);
+    big.style.setProperty('--h', p.hue || 210);
     big.innerHTML = face(p);
-    pn.innerHTML = `<h2>${p.n}</h2><p class="tg">${p.t}</p><div class="uc"><small>use case</small><span id="oty"></span><i class="cr"></i></div><p class="ds">${p.d}</p><ul class="tags">${p.g.map(g => `<li>${g}</li>`).join('')}</ul><div style="display:flex;gap:.8rem;flex-wrap:wrap"><a class="lk" href="${p.r || REPO}" target="_blank" rel="noopener">Open on GitHub</a>${p.l ? `<a class="lk" style="background:transparent;color:var(--mint);border:1px solid var(--mint)" href="${p.l}" target="_blank" rel="noopener">Live demo</a>` : ''}</div>`;
+    const badgeHtml = p.status === 'in progress' ? '<span class="status-badge">in progress</span>' : '';
+    const metricHtml = p.metric && p.metric.trim()
+      ? `<p class="metric"><strong>Measured result:</strong> ${esc(p.metric)}</p>`
+      : '';
+    const demoHtml = p.demoUrl && p.demoUrl.trim()
+      ? `<a class="lk lk-demo" href="${esc(p.demoUrl)}" target="_blank" rel="noopener">Live demo</a>`
+      : '';
+
+    pn.innerHTML = `
+      <div class="pn-head"><h2>${esc(p.name)}</h2>${badgeHtml}</div>
+      <p class="tg">${esc(p.tagline)}</p>
+      <div class="uc"><small>use case</small><span id="oty"></span><i class="cr" aria-hidden="true"></i></div>
+      <p class="ds">${esc(p.description)}</p>
+      ${metricHtml}
+      <ul class="tags">${(p.tags || []).map(g => `<li>${esc(g)}</li>`).join('')}</ul>
+      <div class="pn-links">
+        <a class="lk" href="${esc(p.repoUrl || (PROFILE.links && PROFILE.links.github) || 'https://github.com/SoumyadeepXD')}" target="_blank" rel="noopener">Code</a>
+        ${demoHtml}
+      </div>
+    `;
     ov.classList.add('on');
-    setTimeout(() => type($('#oty'), p.u), 360);
+    setTimeout(() => typeText($('#oty'), p.useCase, 24), rm ? 0 : 280);
     $('#cl').focus();
   }
-  function closeP() { ov.classList.remove('on'); if (lastFocus) lastFocus.focus(); }
+  function closeP() {
+    ov.classList.remove('on');
+    const oty = $('#oty');
+    if (oty) clearInterval(oty._t);
+    if (lastFocus) lastFocus.focus();
+  }
   tilt(big);
   $('#cl').addEventListener('click', closeP);
   ov.addEventListener('click', e => { if (e.target === ov) closeP(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape') closeP(); });
+
+  addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (ov.classList.contains('on')) {
+      closeP();
+    } else if (!introSkipped) {
+      skipIntro(true);
+    }
+  });
 
   // =========================================================================
-  // 6. GITHUB & LEETCODE GREEN-DOT HEATMAPS
+  // 6. GITHUB & LEETCODE HEATMAPS (SNAPSHOT-FIRST + BACKGROUND GH REFRESH)
   // =========================================================================
-  function drawHeatmap(el, days, noun) {
+  const dateFmt = new Intl.DateTimeFormat('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC'
+  });
+
+  function formatCellDate(isoDate) {
+    const dt = new Date(`${isoDate}T00:00:00Z`);
+    return Number.isNaN(dt.getTime()) ? isoDate : dateFmt.format(dt);
+  }
+
+  function formatUpdatedDate(isoOrDate) {
+    const dt = new Date(isoOrDate);
+    if (Number.isNaN(dt.getTime())) return '';
+    return new Intl.DateTimeFormat('en-GB', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric'
+    }).format(dt);
+  }
+
+  function ghLevel(count) {
+    if (count <= 0) return 0;
+    if (count <= 2) return 1;
+    if (count <= 5) return 2;
+    if (count <= 9) return 3;
+    return 4;
+  }
+
+  function lcLevel(count) {
+    if (count <= 0) return 0;
+    if (count === 1) return 1;
+    if (count <= 3) return 2;
+    if (count <= 6) return 3;
+    return 4;
+  }
+
+  function drawHeatmap(el, days, noun, levelFn) {
     el.innerHTML = '';
     const frag = document.createDocumentFragment();
     days.forEach(d => {
+      const count = Number(d.count ?? d.c) || 0;
+      const lvl = d.l != null ? d.l : levelFn(count);
       const dot = document.createElement('i');
-      if (d.l) dot.dataset.l = d.l;
-      dot.title = `${d.c} ${noun}${d.c === 1 ? '' : 's'} on ${d.date}`;
+      if (lvl) dot.dataset.l = String(lvl);
+      dot.title = `${count} ${noun}${count === 1 ? '' : 's'} on ${formatCellDate(d.date)}`;
       frag.appendChild(dot);
     });
     el.appendChild(frag);
     el.parentElement.scrollLeft = el.parentElement.scrollWidth;
   }
-  function buildBlankYear() {
-    const out = [], now = new Date(), start = new Date(now);
-    start.setDate(start.getDate() - 364);
-    start.setDate(start.getDate() - start.getDay());
-    for (let d = new Date(start); d <= now; d.setDate(d.getDate() + 1)) {
-      out.push({ date: d.toISOString().slice(0, 10), c: 0, l: 0 });
-    }
-    return out;
-  }
-  drawHeatmap($('#gh-hm'), buildBlankYear(), 'contribution');
-  drawHeatmap($('#lc-hm'), buildBlankYear(), 'submission');
 
+  function renderGitHub(gh, updatedAt) {
+    const hm = $('#gh-hm');
+    const empty = $('#gh-empty');
+    if (!gh || !Array.isArray(gh.days) || !gh.days.length) return false;
+    empty.hidden = true;
+    hm.parentElement.hidden = false;
+    drawHeatmap(hm, gh.days.slice(-371), 'contribution', ghLevel);
+    const total = Number(gh.total) || gh.days.reduce((a, b) => a + (Number(b.count) || 0), 0);
+    const repos = gh.repos != null ? Number(gh.repos) : null;
+    $('#gh-total').textContent = `${total.toLocaleString()} in the last year`;
+    if (repos != null) $('#gh-repos').textContent = `${repos} public repos`;
+    hm.setAttribute(
+      'aria-label',
+      `GitHub contribution graph: ${total.toLocaleString()} contributions in the last year${repos != null ? ` across ${repos} public repositories` : ''}.`
+    );
+    const upd = formatUpdatedDate(updatedAt);
+    $('#gh-updated').textContent = upd ? `Last updated ${upd}` : '';
+    return true;
+  }
+
+  function renderLeetCode(lc, updatedAt) {
+    const hm = $('#lc-hm');
+    const empty = $('#lc-empty');
+    if (!lc || !Array.isArray(lc.days) || !lc.days.length) return false;
+    empty.hidden = true;
+    hm.parentElement.hidden = false;
+    drawHeatmap(hm, lc.days.slice(-371), 'submission', lcLevel);
+    const total = Number(lc.total) || 0;
+    const easy = Number(lc.easy) || 0;
+    const medium = Number(lc.medium) || 0;
+    const hard = Number(lc.hard) || 0;
+    $('#lc-total').textContent = `${total} solved`;
+    $('#lc-split').innerHTML = `<em class="ez">Easy ${easy}</em><em class="md">Med ${medium}</em><em class="hd">Hard ${hard}</em>`;
+    hm.setAttribute(
+      'aria-label',
+      `LeetCode submission graph: ${total} problems solved (${easy} easy, ${medium} medium, ${hard} hard).`
+    );
+    const upd = formatUpdatedDate(updatedAt);
+    $('#lc-updated').textContent = upd ? `Last updated ${upd}` : '';
+    return true;
+  }
+
+  function showUnavailable(prefix) {
+    $(`#${prefix}-hm`).parentElement.hidden = true;
+    $(`#${prefix}-empty`).hidden = false;
+    $(`#${prefix}-total`).textContent = 'Unavailable';
+  }
+
+  const snap = window.STATS || null;
+  const hasGhSnap = renderGitHub(snap && snap.github, snap && snap.generatedAt);
+  const hasLcSnap = renderLeetCode(snap && snap.leetcode, snap && snap.generatedAt);
+
+  if (!hasLcSnap) {
+    showUnavailable('lc');
+  }
+
+  // Background live refresh for GitHub only (5s timeout); LeetCode stays snapshot-based.
   (async () => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 5000);
     try {
       const [uRes, cRes] = await Promise.all([
-        fetch('https://api.github.com/users/SoumyadeepXD'),
-        fetch('https://github-contributions-api.jogruber.de/v4/SoumyadeepXD?y=last')
+        fetch('https://api.github.com/users/SoumyadeepXD', { signal: controller.signal }),
+        fetch('https://github-contributions-api.jogruber.de/v4/SoumyadeepXD?y=last', { signal: controller.signal })
       ]);
-      if (uRes.ok) {
-        const u = await uRes.json();
-        $('#gh-repos').textContent = `${u.public_repos} public repos · ${u.followers} followers`;
-      }
-      if (cRes.ok) {
-        const c = await cRes.json();
-        const days = (c.contributions || []).slice(-371).map(x => ({ date: x.date, c: x.count, l: x.level }));
-        const total = c.total && c.total.lastYear != null ? c.total.lastYear : days.reduce((a, b) => a + b.c, 0);
-        $('#gh-total').textContent = `${total.toLocaleString()} in the last year`;
-        drawHeatmap($('#gh-hm'), days, 'contribution');
-      } else { $('#gh-total').textContent = 'View on GitHub →'; }
-    } catch { $('#gh-total').textContent = 'View on GitHub →'; }
-  })();
-
-  (async () => {
-    const urls = [
-      'https://leetcode-api-faisalshohag.vercel.app/SoumyadeepXD',
-      'https://alfa-leetcode-api.onrender.com/userProfile/SoumyadeepXD'
-    ];
-    for (const url of urls) {
-      try {
-        const r = await fetch(url);
-        if (!r.ok) continue;
-        const d = await r.json();
-        if (!d || d.totalSolved == null) continue;
-        $('#lc-total').textContent = `${d.totalSolved} solved`;
-        $('#lc-split').innerHTML = `<em class="ez">Easy ${d.easySolved}</em><em class="md">Med ${d.mediumSolved}</em><em class="hd">Hard ${d.hardSolved}</em>`;
-        let cal = d.submissionCalendar || {};
-        if (typeof cal === 'string') cal = JSON.parse(cal);
-        const byDay = {};
-        for (const [ts, cnt] of Object.entries(cal)) {
-          const k = new Date(+ts * 1000).toISOString().slice(0, 10);
-          byDay[k] = (byDay[k] || 0) + Number(cnt);
-        }
-        const days = buildBlankYear().map(x => {
-          const c = byDay[x.date] || 0;
-          const l = c === 0 ? 0 : c === 1 ? 1 : c <= 3 ? 2 : c <= 6 ? 3 : 4;
-          return { date: x.date, c, l };
-        });
-        drawHeatmap($('#lc-hm'), days, 'submission');
-        return;
-      } catch {}
+      if (!cRes.ok) throw new Error('GitHub contributions fetch failed');
+      const c = await cRes.json();
+      const u = uRes.ok ? await uRes.json() : null;
+      const days = (c.contributions || []).slice(-371).map(x => ({ date: x.date, count: Number(x.count) || 0, l: x.level }));
+      if (!days.length) throw new Error('Empty GitHub contributions');
+      const total = c.total && c.total.lastYear != null
+        ? Number(c.total.lastYear)
+        : days.reduce((a, b) => a + b.count, 0);
+      const repos = u && typeof u.public_repos === 'number'
+        ? u.public_repos
+        : (snap && snap.github ? snap.github.repos : null);
+      renderGitHub({ days, total, repos }, new Date().toISOString());
+    } catch {
+      if (!hasGhSnap) showUnavailable('gh');
+    } finally {
+      clearTimeout(timer);
     }
-    $('#lc-total').textContent = 'View on LeetCode →';
   })();
 
   // =========================================================================
-  // 7. GREETING, CLOCK & EMAIL COPY
+  // 7. EMAIL COPY & MAGNETIC PULL
   // =========================================================================
-  const hr = +new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata', hour: 'numeric', hour12: false }) % 24;
-  $('#hi').textContent = hr < 5 ? 'Quiet hours' : hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : hr < 22 ? 'Good evening' : 'Late night';
-
-  const ck = $('#ck');
-  function clk() {
-    const t = new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit' });
-    if (ck) ck.textContent = `Kolkata · ${t} IST`;
-  }
-  clk(); setInterval(clk, 20000);
-
   $('#mail').addEventListener('click', e => {
     const b = e.currentTarget, t = b.textContent;
     try { navigator.clipboard.writeText(t); } catch {}
@@ -1167,6 +1591,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     setTimeout(() => b.textContent = t, 1400);
   });
   $('#mail').addEventListener('pointermove', e => {
+    if (rm) return;
     const b = e.currentTarget, r = b.getBoundingClientRect();
     b.style.translate = `${(e.clientX - r.left - r.width / 2) * 0.18}px ${(e.clientY - r.top - r.height / 2) * 0.25}px`;
   });
@@ -1224,8 +1649,14 @@ button{font:inherit;color:inherit;cursor:pointer}
     const wallXDist = isNarrow ? 0 : Math.min(510, W * 0.36);
     const wallAngle = isNarrow ? 0 : 38;
 
+    const introReveal = clamp(camZ / 240, 0, 1);
     for (let i = 0; i < wallThoughts.length; i++) {
       const wt = wallThoughts[i];
+      if (introSkipped || introReveal <= 0.01) {
+        wt.style.opacity = '0';
+        wt.style.visibility = 'hidden';
+        continue;
+      }
       const targetZ = Number(wt.dataset.z || 0);
       const relZ = -(targetZ - camZ);
       if (relZ < -1800 || relZ > 360) {
@@ -1243,14 +1674,14 @@ button{font:inherit;color:inherit;cursor:pointer}
       if (relZ > -60) alpha = clamp(1 - (relZ + 60) / 340, 0, 1);
       else if (relZ < -420) alpha = clamp(1 - (-420 - relZ) / 1100, 0, 1);
 
-      wt.style.opacity = (alpha * 0.96).toFixed(3);
+      wt.style.opacity = (alpha * 0.96 * introReveal).toFixed(3);
       wt.style.transform = `translate(-50%, -50%) translate3d(${xPos}px, ${yPos}px, ${relZ.toFixed(1)}px) rotateY(${rotY}deg)`;
     }
 
     if (Math.abs(camZ - stationZs[1]) < 1700) {
-      const rY = now * 0.00038 + smoothNormX * 0.5;
-      const rX = 0.22 + smoothNormY * 0.35;
-      const rad = isNarrow ? Math.min(108, W * 0.27) : Math.min(180, W * 0.19);
+      const rY = rm ? 0.35 : now * 0.00038 + smoothNormX * 0.5;
+      const rX = rm ? 0.22 : 0.22 + smoothNormY * 0.35;
+      const rad = isNarrow ? Math.min(96, W * 0.25) : Math.min(180, W * 0.19);
       for (const chip of orbChips) {
         const rp = rotPt([chip.x * rad, chip.y * rad * 0.85, chip.z * rad], rX, rY, 0);
         const depthNorm = (rp[2] + rad) / (2 * rad);
@@ -1299,12 +1730,12 @@ button{font:inherit;color:inherit;cursor:pointer}
       scatter = clamp((MAX_Z - camZ) / 1350, 0, 1);
     }
 
-    const pOffX = isNarrow ? 0 : 195;
-    const pOffY = isNarrow ? (H < 720 ? -150 : -172) : 4;
+    const pOffX = isNarrow ? 0 : 215;
+    const pOffY = isNarrow ? (H < 720 ? -155 : -178) : 4;
     const pOffZ = isNarrow ? 820 : 520;
     const pYaw = rm ? 0 : smoothNormX * 0.16;
     const pPitch = rm ? 0 : smoothNormY * 0.11;
-    const streak = clamp(Math.abs(camVel) * 0.25, 0, 110);
+    const streak = rm ? 0 : clamp(Math.abs(camVel) * 0.25, 0, 110);
 
     for (let i = 0; i < portraitDots.length; i++) {
       const d = portraitDots[i];
@@ -1370,7 +1801,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   }
 
   requestAnimationFrame(frame);
-})();
+});
 </script>
 </body>
 </html>
